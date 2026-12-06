@@ -59,10 +59,10 @@ body.preview .pvl{display:block}
 .maya16{left:590px;top:100px;height:440px;z-index:3}
 .footer{z-index:5}</style></head><body class="preview"><div class="slide">
 <div class="abs bg16"></div><div class="abs o16a" data-a="grow" data-t="0.10" data-d="0.8"></div><div class="abs o16b" data-a="grow" data-t="0.30" data-d="0.8"></div><div class="abs spec16" data-a="wipe" data-t="0.20" data-d="0.8"></div>
-<div class="abs mp16" data-a="pop" data-t="0.40" data-d="0.4">MODULE 0B</div>
-<div class="abs mt16" data-a="wipe" data-t="2.10" data-d="0.6">One business, two rulebooks</div>
-<div class="abs bk16" style="left:60px;background:#60e1d5" data-a="pop" data-t="3.29" data-d="0.4"><svg class="abs ic24 " style="width:26px;height:26px;left:11px;top:11px" viewBox="0 0 24 24" stroke="#02373d" stroke-width="1.7"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/></svg></div><div class="abs bk16" style="left:116px;background:#ffac88" data-a="pop" data-t="3.49" data-d="0.4"><svg class="abs ic24 " style="width:26px;height:26px;left:11px;top:11px" viewBox="0 0 24 24" stroke="#02373d" stroke-width="1.7"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/></svg></div>
-<div class="abs ms16" data-a="up" data-t="4.70" data-d="0.5">US GAAP vs IFRS - the differences that change the numbers you model</div>
+<div class="abs mp16" data-a="pop" data-t="8.33" data-d="0.4">MODULE 0B</div>
+<div class="abs mt16" data-a="wipe" data-t="10.08" data-d="0.6">One business, two rulebooks</div>
+<div class="abs bk16" style="left:60px;background:#60e1d5" data-a="pop" data-t="11.23" data-d="0.4"><svg class="abs ic24 " style="width:26px;height:26px;left:11px;top:11px" viewBox="0 0 24 24" stroke="#02373d" stroke-width="1.7"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/></svg></div><div class="abs bk16" style="left:116px;background:#ffac88" data-a="pop" data-t="11.43" data-d="0.4"><svg class="abs ic24 " style="width:26px;height:26px;left:11px;top:11px" viewBox="0 0 24 24" stroke="#02373d" stroke-width="1.7"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5"/></svg></div>
+<div class="abs ms16" data-a="up" data-t="12.70" data-d="0.5">US GAAP vs IFRS - the differences that change the numbers you model</div>
 <div class="abs side16" data-a="fade" data-t="0.20" data-d="0.4"></div><div class="abs ring16" data-a="grow" data-t="0.25" data-d="0.6"></div><div class="abs circ16" data-a="grow" data-t="0.30" data-d="0.6"></div><div class="abs dot16" data-a="pop" data-t="0.60" data-d="0.4"></div><img class="abs maya16" src="../assets/maya-05-rulebooks-badge.png" data-a="slider" data-t="0.40" data-d="0.6">
 <img class="abs logo" src="../assets/logo-white.png">
 <div class="footer"></div>
@@ -70,7 +70,7 @@ body.preview .pvl{display:block}
 document.querySelectorAll('[data-a]').forEach(e=>{const a=e.dataset.a,t=e.dataset.t,d=e.dataset.d||0.5;
  e.style.animation=`${a} ${d}s ${t}s both cubic-bezier(.2,.8,.2,1)`+(e.dataset.x?`,${e.dataset.x}`:'');});
 </script><script id="emph">(function(){
-const S=document.querySelector('.slide'),E=[["sweep", "sel:.spec16", 3.29, null], ["pulse", "text:MODULE 0B", 0.4, null], ["hl", "the differences that change the numbers you model", 7.11, null]];
+const S=document.querySelector('.slide'),E=[["sweep", "sel:.spec16", 11.23, null], ["pulse", "text:MODULE 0B", 8.33, null], ["hl", "the differences that change the numbers you model", 15.42, null]];
 const norm=s=>s.replace(/\s+/g,' ').trim();
 function byText(t){let best=null;S.querySelectorAll('*').forEach(e=>{if(/SCRIPT|STYLE|svg|path/i.test(e.tagName))return;const c=norm(e.textContent);if(c===t||c.startsWith(t)){if(!best||c.length<norm(best.textContent).length||(c.length===norm(best.textContent).length&&best.contains(e)))best=e;}});return best;}
 function find(s){return s.startsWith('sel:')?S.querySelector(s.slice(4)):byText(s.slice(5));}
@@ -87,4 +87,4 @@ E.forEach(([k,tg,t,tg2])=>{let ms=t*1000;
   const d=document.createElement('div');d.style.cssText='position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#ff7c6b;box-shadow:0 0 0 4px rgba(96,225,213,.7);z-index:50;opacity:0;pointer-events:none';S.appendChild(d);
   const tr=(p,o)=>({transform:`translate(${p[0]}px,${p[1]}px)`,opacity:o});
   d.animate([tr(p0,0),tr(p0,1),tr(p1,1),tr(p1,0)],{duration:1800,delay:ms,easing:'ease-in-out'});}
-});})();</script><script>window.SLIDE_CFG={"n": "16", "title": "One business, two rulebooks", "clips": [{"name": "base", "start": 0, "dur": 10.083, "src": "../media/vo/slide16.mp3"}], "clicks": [], "kind": "linear"};</script><script src="../runtime.js"></script></body></html>
+});})();</script><script>window.SLIDE_CFG={"n": "16", "title": "One business, two rulebooks", "clips": [{"name": "base", "start": 0, "dur": 20.114, "src": "../media/vo/slide16.mp3?v=v3"}], "clicks": [], "kind": "linear"};</script><script src="../runtime.js?v=v3"></script></body></html>

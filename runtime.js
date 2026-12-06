@@ -295,7 +295,7 @@ const HOOKS={
   pre(){ SL.fb=feedbackPair(C); },
   pin(segs){ const m=new Map(); D.getAnimations().forEach(a=>{const t=a.effect&&a.effect.target; if(!t)return; if(SL.fb.fbC.contains(t)||SL.fb.fbI.contains(t)) m.set(a,'park'); if(/^dg\d/.test(a.animationName||'')) m.set(a,null); if(t.classList&&t.classList.contains('okb')) m.set(a,null); }); return m; },
   post(segs){
-    const base=segs[0]; base.dur=50.6;
+    const base=segs[0]; base.dur=(C.clips&&C.clips[0]&&C.clips[0].dur)?Math.round((C.clips[0].dur+0.45)*100)/100:50.6; // VO end + 0.45 s
     const cards=[...D.querySelectorAll('.dwrap')], zones=[...D.querySelectorAll('.dz')], oks=[...D.querySelectorAll('.okb')];
     const sub=submitBtn(); const correct=[0,1,2,3,4,5]; // card A->Level 2 ... F->Level 6 (zones in the same order)
     const place=new Array(cards.length).fill(-1); let done=false;

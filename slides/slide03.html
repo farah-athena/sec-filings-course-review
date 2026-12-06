@@ -38,19 +38,19 @@ h1{left:56px;top:256px;width:560px;color:#034a52;font-weight:600;font-size:38px;
 <path d="M-20 510 C 210 425, 350 555, 560 470 S 870 415, 980 470" stroke="#00959a" opacity=".6"/>
 <path d="M-20 60 C 200 10, 360 120, 600 50" stroke="#60e1d5"/></g></svg>
 <div class="abs right" data-a="fade" data-t="0" data-d="0.5"></div><div class="abs ring" data-a="grow" data-t="0.05" data-d="0.6"></div><div class="abs circ" data-a="grow" data-t="0.1" data-d="0.6"></div><div class="abs dot" data-a="pop" data-t="0.5" data-d="0.4"></div><div class="abs dot2" data-a="pop" data-t="0.7" data-d="0.4"></div>
-<img class="abs maya" src="../assets/maya-badge-01-static.png" data-a="slider" data-t="0.4" data-d="0.6">
-<div class="abs pill" data-a="zoom" data-t="0.4" data-d="0.4">MODULE</div><div class="abs big" data-a="zoom" data-t="0.4" data-d="0.5">0A</div>
-<h1 class="abs" data-a="up" data-t="1.1" data-d="0.5">How good are the numbers?</h1>
-<div class="abs sub" data-a="fade" data-t="3.15" data-d="0.5">Financial reporting quality - and how to tell where a company sits on the quality spectrum</div>
-<div class="abs spec" data-a="wipe" data-t="3.575" data-d="0.9"><i style="background:#034a52"></i><i style="background:#00959a"></i><i style="background:#60e1d5"></i><i style="background:#ffac88"></i><i style="background:#ff7c6b"></i><i style="background:#ff6164"></i></div>
-<div class="abs marker" style="--x0:-40px;--x1:344px;--x2:37px;left:126px;animation:sweep 2.2s 5.212s both ease-in-out;opacity:0" data-m="1"></div>
+<img class="abs maya" src="../assets/maya-badge-01-static.png" data-a="slider" data-t="2.928" data-d="0.6">
+<div class="abs pill" data-a="zoom" data-t="2.928" data-d="0.4">MODULE</div><div class="abs big" data-a="zoom" data-t="2.928" data-d="0.5">0A</div>
+<h1 class="abs" data-a="up" data-t="3.691" data-d="0.5">How good are the numbers?</h1>
+<div class="abs sub" data-a="fade" data-t="5.815" data-d="0.5">Financial reporting quality - and how to tell where a company sits on the quality spectrum</div>
+<div class="abs spec" data-a="wipe" data-t="6.275" data-d="0.9"><i style="background:#034a52"></i><i style="background:#00959a"></i><i style="background:#60e1d5"></i><i style="background:#ffac88"></i><i style="background:#ff7c6b"></i><i style="background:#ff6164"></i></div>
+<div class="abs marker" style="--x0:-40px;--x1:344px;--x2:37px;left:126px;animation:sweep 2.2s 7.907s both ease-in-out;opacity:0" data-m="1"></div>
 <img class="abs logo" src="../assets/logo-colour.png">
 <div class="footer"></div>
 </div><script>
 document.querySelectorAll('[data-a]').forEach(e=>{const a=e.dataset.a,t=e.dataset.t,d=e.dataset.d||0.5;
  e.style.animation=`${a} ${d}s ${t}s both cubic-bezier(.2,.8,.2,1)`+(e.dataset.x?`,${e.dataset.x}`:'');});
 </script><script id="emph">(function(){
-const S=document.querySelector('.slide'),E=[["pulse", "text:0A", 5.21, null], ["hl", "quality spectrum", 5.88, null]];
+const S=document.querySelector('.slide'),E=[["pulse", "text:0A", 7.91, null], ["hl", "quality spectrum", 8.64, null]];
 const norm=s=>s.replace(/\s+/g,' ').trim();
 function byText(t){let best=null;S.querySelectorAll('*').forEach(e=>{if(/SCRIPT|STYLE|svg|path/i.test(e.tagName))return;const c=norm(e.textContent);if(c===t||c.startsWith(t)){if(!best||c.length<norm(best.textContent).length||(c.length===norm(best.textContent).length&&best.contains(e)))best=e;}});return best;}
 function find(s){return s.startsWith('sel:')?S.querySelector(s.slice(4)):byText(s.slice(5));}
@@ -67,4 +67,4 @@ E.forEach(([k,tg,t,tg2])=>{let ms=t*1000;
   const d=document.createElement('div');d.style.cssText='position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#ff7c6b;box-shadow:0 0 0 4px rgba(96,225,213,.7);z-index:50;opacity:0;pointer-events:none';S.appendChild(d);
   const tr=(p,o)=>({transform:`translate(${p[0]}px,${p[1]}px)`,opacity:o});
   d.animate([tr(p0,0),tr(p0,1),tr(p1,1),tr(p1,0)],{duration:1800,delay:ms,easing:'ease-in-out'});}
-});})();</script><script>window.SLIDE_CFG={"n": "03", "title": "How good are the numbers?", "clips": [{"name": "base", "start": 0, "dur": 7.471, "src": "../media/vo/slide03.mp3"}], "clicks": [], "kind": "linear"};</script><script src="../runtime.js"></script></body></html>
+});})();</script><script>window.SLIDE_CFG={"n": "03", "title": "How good are the numbers?", "clips": [{"name": "base", "start": 0, "dur": 21.368, "src": "../media/vo/slide03.mp3?v=v3"}], "clicks": [], "kind": "linear"};</script><script src="../runtime.js?v=v3"></script></body></html>
