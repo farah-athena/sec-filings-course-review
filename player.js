@@ -39,11 +39,13 @@ function openMenu(){ $('menu').classList.add('open'); $('scrim').classList.add('
 function closeMenu(){ $('menu').classList.remove('open'); $('scrim').classList.remove('on'); $('menu').setAttribute('aria-hidden','true'); }
 $('menuBtn').onclick=openMenu; $('menuBtn2').onclick=openMenu; $('menuClose').onclick=closeMenu; $('scrim').onclick=closeMenu;
 // ------------------------------------------------------------- slides
-let curFrame=null, pending=null, tok=0;
+let curFrame=null, pending=null, tok=0, lastNav=0, pendingSince=0;
+// Nav guard: a double-tap (or a tap while the next slide is still loading) must move exactly one slide, never two.
+function navBusy(){ const now=performance.now(); if(now-lastNav<650) return true; if(pending&&now-pendingSince<2500) return true; return false; }
 function frameSL(f){ try{ return f&&f.contentWindow&&f.contentWindow.SL; }catch(e){ return null; } }
 function goto(i){
   if(i<0||i>=N) return;
-  const my=++tok;
+  const my=++tok; lastNav=performance.now(); pendingSince=lastNav;
   const old=curFrame; const osl=frameSL(old); if(osl) osl.stop(); audio.pause();
   if(pending&&pending.f) { pending.f.remove(); }
   const f=document.createElement('iframe'); f.title=SLIDES[i].title; f.setAttribute('allow','autoplay'); f.style.opacity='0'; f.src=SLIDES[i].file+'?v='+Date.now().toString(36); stage.appendChild(f);
@@ -74,9 +76,9 @@ PL.score=function(){ const tot=PL.QUIZ.length*PL.PTS; const pts=PL.QUIZ.reduce((
   return {pts,tot,pct,passPct:PL.PASS,passPts:Math.ceil(tot*PL.PASS/100),passed:pct>=PL.PASS,answered:Object.keys(PL.quiz.ans).length}; };
 PL.reviewQuiz=function(){ PL.quiz.review=true; PL.log('review quiz'); goto(idxOf(PL.QUIZ[0])); };
 PL.retryQuiz=function(){ PL.quiz={ans:{},review:false}; PL.log('retry quiz'); goto(idxOf(PL.QUIZ[0])); };
-PL.next=function(){ if(PL.quiz.review){ const n=SLIDES[PL.cur].n, k=PL.QUIZ.indexOf(n); if(k>=0){ const nx=k+1<PL.QUIZ.length?PL.QUIZ[k+1]:PL.RESULTS; const j=idxOf(nx); if(j>=0){ goto(j); return; } } }
+PL.next=function(){ if(navBusy()){ PL.log('next ignored (busy)'); return; } if(PL.quiz.review){ const n=SLIDES[PL.cur].n, k=PL.QUIZ.indexOf(n); if(k>=0){ const nx=k+1<PL.QUIZ.length?PL.QUIZ[k+1]:PL.RESULTS; const j=idxOf(nx); if(j>=0){ goto(j); return; } } }
   if(PL.cur>=N-1){ toast('This is the last slide ('+N+'). Use the menu to revisit any slide.'); return; } goto(PL.cur+1); };
-PL.prev=function(){ if(PL.cur<=0) return; goto(PL.cur-1); };
+PL.prev=function(){ if(navBusy()){ PL.log('prev ignored (busy)'); return; } if(PL.cur<=0) return; goto(PL.cur-1); };
 PL.goto=goto;
 PL.curSL=()=>frameSL(curFrame);
 PL.isIdle=()=>!pending&&!!curFrame&&!!(frameSL(curFrame)&&frameSL(curFrame).ready);

@@ -73,3 +73,14 @@ body.compact #time{min-width:0;font-size:11.5px}
 body.narrow #time{display:none}
 body.narrow #replayBtn{display:none}
 body.nofs #fsBtn{display:none}
+
+/* touch: 44px minimum tap targets for Prev/Next, room between them, no full-screen button on a narrow portrait phone */
+@media (pointer:coarse){
+  .navbtn{height:44px;min-width:48px;justify-content:center}
+  .navbtn.prev{margin-right:6px}
+  .navbtn.next{padding:0 16px}
+  #bar{height:60px}
+  body.compact #bar{height:54px}
+  body.compact .navbtn{height:44px;min-width:48px;padding:0 12px}
+  body.narrow #fsBtn{display:none}
+}
