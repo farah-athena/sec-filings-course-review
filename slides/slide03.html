@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=960"><style>
+@import url("base.css");
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0);opacity:1}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes grow{from{scale:0;opacity:0}to{scale:1;opacity:1}}
+@keyframes zoom{from{scale:.6;opacity:0}to{scale:1;opacity:1}}
+@keyframes up{from{translate:0 22px;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes slider{from{translate:70px 0;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes pop{0%{scale:.7;opacity:0}70%{scale:1.08;opacity:1}100%{scale:1;opacity:1}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,124,107,0)}40%{box-shadow:0 0 0 5px rgba(96,225,213,.9)}}
+@keyframes hand{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes sweep{0%{translate:var(--x0) 0;opacity:0}6%{opacity:1}57%{translate:var(--x1) 0}100%{translate:var(--x2) 0;opacity:1}}
+[data-a]{opacity:0}
+.noanim [data-a]{opacity:1}
+.pv{display:none}
+body.preview .pv{display:block}
+
+.slide{background:#defcf9}
+.wave{left:0;top:0;width:960px;height:540px;opacity:.55}
+.right{left:600px;top:0;width:360px;height:540px;background:#ffe7d9;border-top-left-radius:180px}
+.pill{left:56px;top:110px;background:#ffac88;color:#02373d;font-weight:600;font-size:13px;padding:6px 14px;border-radius:20px}
+.big{left:50px;top:132px;font-size:120px;font-weight:600;color:#00959a;line-height:130px;letter-spacing:-2px}
+h1{left:56px;top:256px;width:560px;color:#034a52;font-weight:600;font-size:38px;line-height:44px;white-space:nowrap}
+.sub{left:56px;top:314px;width:500px;color:#434241;font-weight:300;font-size:18px;line-height:24px}
+.spec{left:56px;top:392px;width:460px;height:16px;display:flex;gap:4px}
+.spec i{flex:1;border-radius:4px}
+.marker{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:11px solid #02373d;top:372px}
+.circ{left:640px;top:98px;width:290px;height:290px;border-radius:50%;background:#ff7c6b}
+.ring{left:624px;top:82px;width:322px;height:322px;border-radius:50%;border:3px dashed #00959a}
+.dot{left:618px;top:420px;width:20px;height:20px;border-radius:50%;background:#034a52}
+.dot2{left:910px;top:60px;width:14px;height:14px;border-radius:50%;background:#60e1d5}
+.maya{left:620px;top:120px;height:420px}
+.logo{left:56px;top:494px;height:22px}
+</style></head><body class="preview"><div class="slide">
+<svg class="abs wave" viewBox="0 0 960 540" preserveAspectRatio="none"><g fill="none" stroke-width="1.4">
+<path d="M-20 470 C 180 380, 320 520, 520 430 S 860 360, 980 420" stroke="#00959a"/>
+<path d="M-20 490 C 200 400, 330 540, 540 450 S 860 390, 980 445" stroke="#60e1d5"/>
+<path d="M-20 510 C 210 425, 350 555, 560 470 S 870 415, 980 470" stroke="#00959a" opacity=".6"/>
+<path d="M-20 60 C 200 10, 360 120, 600 50" stroke="#60e1d5"/></g></svg>
+<div class="abs right" data-a="fade" data-t="0" data-d="0.5"></div><div class="abs ring" data-a="grow" data-t="0.05" data-d="0.6"></div><div class="abs circ" data-a="grow" data-t="0.1" data-d="0.6"></div><div class="abs dot" data-a="pop" data-t="0.5" data-d="0.4"></div><div class="abs dot2" data-a="pop" data-t="0.7" data-d="0.4"></div>
+<img class="abs maya" src="../assets/maya-badge-01-static.png" data-a="slider" data-t="0.4" data-d="0.6">
+<div class="abs pill" data-a="zoom" data-t="0.4" data-d="0.4">MODULE</div><div class="abs big" data-a="zoom" data-t="0.4" data-d="0.5">0A</div>
+<h1 class="abs" data-a="up" data-t="1.1" data-d="0.5">How good are the numbers?</h1>
+<div class="abs sub" data-a="fade" data-t="3.15" data-d="0.5">Financial reporting quality - and how to tell where a company sits on the quality spectrum</div>
+<div class="abs spec" data-a="wipe" data-t="3.575" data-d="0.9"><i style="background:#034a52"></i><i style="background:#00959a"></i><i style="background:#60e1d5"></i><i style="background:#ffac88"></i><i style="background:#ff7c6b"></i><i style="background:#ff6164"></i></div>
+<div class="abs marker" style="--x0:-40px;--x1:344px;--x2:37px;left:126px;animation:sweep 2.2s 5.212s both ease-in-out;opacity:0" data-m="1"></div>
+<img class="abs logo" src="../assets/logo-colour.png">
+<div class="footer"></div>
+</div><script>
+document.querySelectorAll('[data-a]').forEach(e=>{const a=e.dataset.a,t=e.dataset.t,d=e.dataset.d||0.5;
+ e.style.animation=`${a} ${d}s ${t}s both cubic-bezier(.2,.8,.2,1)`+(e.dataset.x?`,${e.dataset.x}`:'');});
+</script><script id="emph">(function(){
+const S=document.querySelector('.slide'),E=[["pulse", "text:0A", 5.21, null], ["hl", "quality spectrum", 5.88, null]];
+const norm=s=>s.replace(/\s+/g,' ').trim();
+function byText(t){let best=null;S.querySelectorAll('*').forEach(e=>{if(/SCRIPT|STYLE|svg|path/i.test(e.tagName))return;const c=norm(e.textContent);if(c===t||c.startsWith(t)){if(!best||c.length<norm(best.textContent).length||(c.length===norm(best.textContent).length&&best.contains(e)))best=e;}});return best;}
+function find(s){return s.startsWith('sel:')?S.querySelector(s.slice(4)):byText(s.slice(5));}
+function pos(e){let x=0,y=0,o=e;while(o&&o!==S){x+=o.offsetLeft;y+=o.offsetTop;o=o.offsetParent;}return{x,y,w:e.offsetWidth,h:e.offsetHeight};}
+function endOf(e){let m=0,o=e;while(o&&o!==S){if(o.dataset&&o.dataset.t){m=Math.max(m,parseFloat(o.dataset.t)+parseFloat(o.dataset.d||0.5));}o=o.parentElement;}return m;}
+window.__emph=[];
+const HL=['#60e1d5','#ffac88','#defcf9'];let hi=0;
+E.forEach(([k,tg,t,tg2])=>{let ms=t*1000;
+ if(k==='hl'){const w=document.createTreeWalker(S,NodeFilter.SHOW_TEXT);let nd;while(nd=w.nextNode()){const i=nd.data.indexOf(tg);if(i<0)continue;const r=document.createRange();r.setStart(nd,i);r.setEnd(nd,i+tg.length);const sp=document.createElement('span');sp.style.cssText='color:#02373d;border-radius:3px;padding:0 2px;background-image:linear-gradient('+HL[hi++%3]+','+HL[(hi-1)%3]+');background-repeat:no-repeat;background-size:0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone';r.surroundContents(sp);{const p=sp.parentElement;if(getComputedStyle(p).display.includes('flex')){const dv=document.createElement('div');[...p.childNodes].forEach(c=>{if(!(c.nodeType===1&&getComputedStyle(c).position==='absolute'))dv.appendChild(c);});p.appendChild(dv);}}ms=Math.max(ms,endOf(sp)*1000+50);window.__emph.push([tg,t,ms/1000]);sp.animate([{backgroundSize:'0% 100%'},{backgroundSize:'100% 100%'}],{duration:600,delay:ms,fill:'both',easing:'ease-out'});break;}return;}
+ const el=find(tg);if(!el){console.warn('emph miss',tg);return;}ms=Math.max(ms,endOf(el)*1000+50);window.__emph.push([tg,t,ms/1000]);
+ if(k==='pulse'){el.animate([{scale:1},{scale:1.12},{scale:1},{scale:1.08},{scale:1}],{duration:1100,delay:ms,easing:'ease-in-out'});}
+ if(k==='glow'){el.animate([{filter:'drop-shadow(0 0 0 rgba(0,149,154,0))'},{filter:'drop-shadow(0 0 10px rgba(0,149,154,.75))'},{filter:'drop-shadow(0 0 0 rgba(0,149,154,0))'},{filter:'drop-shadow(0 0 8px rgba(255,124,107,.7))'},{filter:'drop-shadow(0 0 0 rgba(0,149,154,0))'}],{duration:1600,delay:ms,easing:'ease-in-out'});}
+ if(k==='travel'||k==='sweep'){const a=pos(el);let p0,p1;if(k==='travel'){const b=pos(find(tg2));p0=[a.x+a.w/2,a.y+a.h/2];p1=[b.x+b.w/2,b.y+b.h/2];}else{p0=[a.x,a.y+a.h/2];p1=[a.x+a.w,a.y+a.h/2];}
+  const d=document.createElement('div');d.style.cssText='position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#ff7c6b;box-shadow:0 0 0 4px rgba(96,225,213,.7);z-index:50;opacity:0;pointer-events:none';S.appendChild(d);
+  const tr=(p,o)=>({transform:`translate(${p[0]}px,${p[1]}px)`,opacity:o});
+  d.animate([tr(p0,0),tr(p0,1),tr(p1,1),tr(p1,0)],{duration:1800,delay:ms,easing:'ease-in-out'});}
+});})();</script><script>window.SLIDE_CFG={"n": "03", "title": "How good are the numbers?", "clips": [{"name": "base", "start": 0, "dur": 7.471, "src": "../media/vo/slide03.mp3"}], "clicks": [], "kind": "linear"};</script><script src="../runtime.js"></script></body></html>

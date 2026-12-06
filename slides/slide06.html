@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=960"><style>
+@import url("base.css");
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0);opacity:1}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes grow{from{scale:0;opacity:0}to{scale:1;opacity:1}}
+@keyframes zoom{from{scale:.6;opacity:0}to{scale:1;opacity:1}}
+@keyframes up{from{translate:0 22px;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes slider{from{translate:70px 0;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes pop{0%{scale:.7;opacity:0}70%{scale:1.08;opacity:1}100%{scale:1;opacity:1}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,124,107,0)}40%{box-shadow:0 0 0 5px rgba(96,225,213,.9)}}
+@keyframes hand{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes sweep{0%{translate:var(--x0) 0;opacity:0}6%{opacity:1}57%{translate:var(--x1) 0}100%{translate:var(--x2) 0;opacity:1}}
+[data-a]{opacity:0}
+.noanim [data-a]{opacity:1}
+.pv{display:none}
+body.preview .pv{display:block}
+
+@keyframes hl{from{background-size:0% 100%;opacity:1}to{background-size:100% 100%;opacity:1}}
+@keyframes glowc{0%,100%{box-shadow:0 0 0 0 rgba(255,124,107,0)}35%{box-shadow:0 0 0 5px rgba(255,124,107,.85)}}
+@keyframes glowt{0%,100%{box-shadow:0 0 0 0 rgba(96,225,213,0)}35%{box-shadow:0 0 0 5px rgba(96,225,213,.95)}}
+@keyframes out{from{opacity:1}to{opacity:0}}
+@keyframes inn{from{opacity:0}to{opacity:1}}
+@keyframes lyrin{from{opacity:0;scale:.94}to{opacity:1;scale:1}}
+@keyframes clk{0%{scale:.2;opacity:.9}100%{scale:1.6;opacity:0}}
+@keyframes pulse{0%,100%{scale:1}50%{scale:1.12}}
+@keyframes slidel{from{translate:-60px 0;opacity:0}to{translate:0 0;opacity:1}}
+.hl{background-image:linear-gradient(#ffac88,#ffac88);background-repeat:no-repeat;background-position:0 88%;background-size:0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px;border-radius:3px}
+.hlt{background-image:linear-gradient(#60e1d5,#60e1d5)}
+.hl[data-a]{opacity:1}
+.head{left:0;top:0;width:960px;height:96px;background:#fff}
+.accent{left:40px;top:28px;width:6px;height:46px;border-radius:3px;background:linear-gradient(#00959a,#60e1d5)}
+h1{position:absolute;left:60px;top:26px;color:#034a52;font-weight:600;font-size:34px;line-height:46px;white-space:nowrap}
+.logo{left:40px;top:506px;height:20px}
+.ic24{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cur{position:absolute;width:26px;height:26px;z-index:60;left:0;top:0;display:none}
+body.preview .cur{display:block}
+.ripple{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:3px solid #ff7c6b;z-index:59;opacity:0;display:none}
+body.preview .ripple{display:block}
+.pvl{display:none}
+body.preview .pvl{display:block}
+.mside{left:660px;top:96px;width:300px;height:444px;background:#ffe7d9}
+.mcirc{left:690px;top:150px;width:250px;height:250px;border-radius:50%;background:#60e1d5}
+.mring{left:678px;top:138px;width:274px;height:274px;border-radius:50%;border:3px dashed #ff7c6b}
+.mdot{left:918px;top:118px;width:16px;height:16px;border-radius:50%;background:#ff6164}
+.maya{left:640px;top:152px;height:388px;z-index:3}
+@keyframes kb{from{scale:1}to{scale:1.07}}
+@keyframes flipout{from{transform:perspective(700px) rotateY(0)}to{transform:perspective(700px) rotateY(90deg)}}
+@keyframes flipin{from{transform:perspective(700px) rotateY(-90deg)}to{transform:perspective(700px) rotateY(0)}}
+@keyframes chevr{from{rotate:0deg}to{rotate:180deg}}
+.photo{border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(2,55,61,.18)}
+.photo img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.chip{display:flex;align-items:center;gap:8px;background:#defcf9;border:1.5px solid #60e1d5;border-radius:18px;padding:5px 14px 5px 10px;color:#034a52;font-size:13px;font-weight:600;white-space:nowrap}
+.chip svg{position:static!important}
+.tick{width:22px;height:22px;border-radius:50%;background:#00959a;box-shadow:0 0 0 2px #fff;z-index:8}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.08em;color:#00959a;text-transform:uppercase}
+.lyr{z-index:20}
+.dot{width:16px;height:16px;border-radius:50%;background:#ff6164;box-shadow:0 0 0 4px rgba(255,97,100,.25)}
+
+.slide{background:#f3f1ed}
+</style></head><body class="preview"><div class="slide">
+<div class="abs head"></div><div class="abs accent" data-a="wipe" data-t="0.52" data-d="0.4"></div><h1 data-a="wipe" data-t="0.52" data-d="0.5">Two questions every analyst asks</h1><div class="abs mside" data-a="fade" data-t="0.32" data-d="0.4"></div><div class="abs mring" data-a="grow" data-t="0.32" data-d="0.6"></div><div class="abs mcirc" data-a="grow" data-t="0.42" data-d="0.6"></div><div class="abs mdot" data-a="pop" data-t="0.72" data-d="0.4"></div><img class="abs maya" style="left:640px" src="../assets/maya-04-arms-badge.png" data-a="slider" data-t="0.52" data-d="0.6"><div class="abs" style="left:40px;top:112px;width:280px;height:262px;animation:flipout .2s 6.48s forwards ease-in"><div class="abs photo" style="left:0;top:0;width:280px;height:262px" data-a="up" data-t="0.92" data-d="0.5"><img src="../images/img-06-statements-magnifier.jpg" style="animation:kb 40s 0s linear both"><div class="abs" style="left:0;bottom:0;width:280px;height:70px;background:linear-gradient(transparent,rgba(2,55,61,.85))"></div><div class="abs" style="left:16px;top:14px;width:40px;height:40px;border-radius:50%;background:#60e1d5;color:#02373d;font-size:21px;font-weight:700;text-align:center;line-height:40px">1</div><div class="abs" style="right:14px;bottom:12px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.95)"><svg class="abs ic24 " style="width:24px;height:24px;left:8px;top:8px" viewBox="0 0 24 24" stroke="#034a52" stroke-width="1.8"><path d="M4 9a8 8 0 0 1 14-3l2 2"/><path d="M20 3v5h-5"/><path d="M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M4 21v-5h5"/></svg></div><div class="abs pvl" style="left:0;top:0;width:280px;height:262px;border-radius:14px;box-shadow:inset 0 0 0 4px #60e1d5;opacity:0;animation:inn 0.15s 5.89s both, out 0.1s 6.48s forwards"></div></div></div><div class="abs pvl" style="left:40px;top:112px;width:280px;height:262px;animation:flipin .22s 6.68s both ease-out, glowt .9s 9.43s"><div class="abs" style="left:0;top:0;width:280px;height:262px;border-radius:14px;background:#fff;border-top:6px solid #00959a;box-shadow:0 4px 14px rgba(2,55,61,.14)"><div class="abs" style="left:18px;top:18px;width:36px;height:36px;border-radius:50%;background:#034a52;color:#fff;font-size:19px;font-weight:700;text-align:center;line-height:36px">1</div><div class="abs" style="left:66px;top:18px;width:200px;font-size:19px;line-height:1.2;font-weight:700;color:#034a52">Reporting quality</div><div class="abs" style="left:18px;top:98px;width:244px;font-size:16px;line-height:1.4;color:#02373d" data-a="up" data-t="9.13" data-d="0.4">Do the financial statements give a faithful, decision-useful picture of what happened?</div><svg class="abs ic24 " style="width:40px;height:40px;right:16px;bottom:14px;opacity:.85" viewBox="0 0 24 24" stroke="#00959a" stroke-width="1.5"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 14l2 2 4-4"/></svg></div></div><div class="abs tick pvl " style="left:290px;top:122px;animation:pop .35s 14.20s both"><svg class="abs ic24 " style="width:16px;height:16px;left:3px;top:3px" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="abs" style="left:340px;top:112px;width:280px;height:262px;animation:flipout .2s 15.09s forwards ease-in"><div class="abs photo" style="left:0;top:0;width:280px;height:262px" data-a="up" data-t="1.17" data-d="0.5"><img src="../images/img-06-sustainable-chart.jpg" style="animation:kb 40s 0s linear both"><div class="abs" style="left:0;bottom:0;width:280px;height:70px;background:linear-gradient(transparent,rgba(2,55,61,.85))"></div><div class="abs" style="left:16px;top:14px;width:40px;height:40px;border-radius:50%;background:#ffac88;color:#02373d;font-size:21px;font-weight:700;text-align:center;line-height:40px">2</div><div class="abs" style="right:14px;bottom:12px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.95)"><svg class="abs ic24 " style="width:24px;height:24px;left:8px;top:8px" viewBox="0 0 24 24" stroke="#034a52" stroke-width="1.8"><path d="M4 9a8 8 0 0 1 14-3l2 2"/><path d="M20 3v5h-5"/><path d="M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M4 21v-5h5"/></svg></div><div class="abs pvl" style="left:0;top:0;width:280px;height:262px;border-radius:14px;box-shadow:inset 0 0 0 4px #60e1d5;opacity:0;animation:inn 0.15s 14.50s both, out 0.1s 15.09s forwards"></div></div></div><div class="abs pvl" style="left:340px;top:112px;width:280px;height:262px;animation:flipin .22s 15.29s both ease-out, glowc .9s 19.13s"><div class="abs" style="left:0;top:0;width:280px;height:262px;border-radius:14px;background:#fff;border-top:6px solid #ff7c6b;box-shadow:0 4px 14px rgba(2,55,61,.14)"><div class="abs" style="left:18px;top:18px;width:36px;height:36px;border-radius:50%;background:#ff7c6b;color:#02373d;font-size:19px;font-weight:700;text-align:center;line-height:36px">2</div><div class="abs" style="left:66px;top:18px;width:200px;font-size:19px;line-height:1.2;font-weight:700;color:#034a52">Earnings (results) quality</div><div class="abs" style="left:18px;top:98px;width:244px;font-size:16px;line-height:1.4;color:#02373d" data-a="up" data-t="18.83" data-d="0.4">Are the results sustainable, and do they earn an adequate return on capital?</div><svg class="abs ic24 " style="width:40px;height:40px;right:16px;bottom:14px;opacity:.85" viewBox="0 0 24 24" stroke="#ff7c6b" stroke-width="1.5"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg></div></div><div class="abs tick pvl " style="left:590px;top:122px;animation:pop .35s 23.45s both"><svg class="abs ic24 " style="width:16px;height:16px;left:3px;top:3px" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="abs chip" style="left:40px;top:392px" data-a="up" data-t="3.28" data-d="0.4"><svg class="abs ic24 " style="width:18px;height:18px;" viewBox="0 0 24 24" stroke="#00959a" stroke-width="1.8"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v6"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 11a1.5 1.5 0 0 1 3 0v3.5c0 3.6-2.4 6.5-6 6.5-2.4 0-3.7-1-5-2.8L4.6 15a1.5 1.5 0 0 1 2.3-1.9L9 15"/></svg><span>Click each card to flip it.</span></div><div class="abs pvl lyr" style="left:40px;top:384px;width:580px;height:110px;background:#f3f1ed;opacity:0;animation:inn 0.2s 23.62s both"><div class="abs" style="left:0;top:0;width:330px;height:108px;border-radius:12px;background:#defcf9;border-left:5px solid #00959a" data-a="slidel" data-t="23.72" data-d="0.5"><svg class="abs ic24 " style="width:28px;height:28px;left:12px;top:12px" viewBox="0 0 24 24" stroke="#00959a" stroke-width="1.7"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><div class="abs" style="left:50px;top:12px;width:268px;font-size:14px;line-height:1.38;color:#02373d">High reporting quality is possible with low earnings quality&nbsp;-&nbsp;an honest report of a bad or one-off year.</div></div><div class="abs" style="left:342px;top:0;width:238px;height:108px;border-radius:12px;background:#ffe7d9;border-left:5px solid #ff6164" data-a="slidel" data-t="31.00" data-d="0.5" data-x="glowc .9s 31.60s"><svg class="abs ic24 " style="width:28px;height:28px;left:12px;top:12px" viewBox="0 0 24 24" stroke="#ff6164" stroke-width="1.7"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.2"/></svg><div class="abs" style="left:50px;top:12px;width:176px;font-size:14px;line-height:1.38;color:#02373d">Low reporting quality makes earnings quality impossible to judge.</div></div></div>
+<img class="abs logo" src="../assets/logo-colour.png">
+<div class="footer"></div>
+
+</div><script>
+document.querySelectorAll('[data-a]').forEach(e=>{const a=e.dataset.a,t=e.dataset.t,d=e.dataset.d||0.5;
+ e.style.animation=`${a} ${d}s ${t}s both cubic-bezier(.2,.8,.2,1)`+(e.dataset.x?`,${e.dataset.x}`:'');});
+</script><script>window.SLIDE_CFG={"n": "06", "title": "Two questions every analyst asks", "clips": [{"name": "base", "start": 0.3, "dur": 5.12, "src": "../media/vo/slide06_base.mp3"}, {"name": "L1_reporting", "start": 6.64, "dur": 7.393, "src": "../media/vo/slide06_L1_reporting.mp3"}, {"name": "L2_earnings", "start": 15.25, "dur": 8.046, "src": "../media/vo/slide06_L2_earnings.mp3"}, {"name": "L3_takeaway", "start": 23.5, "dur": 11.781, "src": "../media/vo/slide06_L3_takeaway.mp3"}], "clicks": [[6.29, 190, 242], [14.9, 490, 242]], "kind": "layers", "D": 36.48};</script><script src="../runtime.js"></script></body></html>

@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=960"><style>
+@import url("base.css");
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0);opacity:1}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes grow{from{scale:0;opacity:0}to{scale:1;opacity:1}}
+@keyframes zoom{from{scale:.6;opacity:0}to{scale:1;opacity:1}}
+@keyframes up{from{translate:0 22px;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes slider{from{translate:70px 0;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes pop{0%{scale:.7;opacity:0}70%{scale:1.08;opacity:1}100%{scale:1;opacity:1}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,124,107,0)}40%{box-shadow:0 0 0 5px rgba(96,225,213,.9)}}
+@keyframes hand{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes sweep{0%{translate:var(--x0) 0;opacity:0}6%{opacity:1}57%{translate:var(--x1) 0}100%{translate:var(--x2) 0;opacity:1}}
+[data-a]{opacity:0}
+.noanim [data-a]{opacity:1}
+.pv{display:none}
+body.preview .pv{display:block}
+
+@keyframes hl{from{background-size:0% 100%;opacity:1}to{background-size:100% 100%;opacity:1}}
+@keyframes glowc{0%,100%{box-shadow:0 0 0 0 rgba(255,124,107,0)}35%{box-shadow:0 0 0 5px rgba(255,124,107,.85)}}
+@keyframes glowt{0%,100%{box-shadow:0 0 0 0 rgba(96,225,213,0)}35%{box-shadow:0 0 0 5px rgba(96,225,213,.95)}}
+@keyframes out{from{opacity:1}to{opacity:0}}
+@keyframes inn{from{opacity:0}to{opacity:1}}
+@keyframes lyrin{from{opacity:0;scale:.94}to{opacity:1;scale:1}}
+@keyframes clk{0%{scale:.2;opacity:.9}100%{scale:1.6;opacity:0}}
+@keyframes pulse{0%,100%{scale:1}50%{scale:1.12}}
+@keyframes slidel{from{translate:-60px 0;opacity:0}to{translate:0 0;opacity:1}}
+.hl{background-image:linear-gradient(#ffac88,#ffac88);background-repeat:no-repeat;background-position:0 88%;background-size:0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px;border-radius:3px}
+.hlt{background-image:linear-gradient(#60e1d5,#60e1d5)}
+.hl[data-a]{opacity:1}
+.head{left:0;top:0;width:960px;height:96px;background:#fff}
+.accent{left:40px;top:28px;width:6px;height:46px;border-radius:3px;background:linear-gradient(#00959a,#60e1d5)}
+h1{position:absolute;left:60px;top:26px;color:#034a52;font-weight:600;font-size:34px;line-height:46px;white-space:nowrap}
+.logo{left:40px;top:506px;height:20px}
+.ic24{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cur{position:absolute;width:26px;height:26px;z-index:60;left:0;top:0;display:none}
+body.preview .cur{display:block}
+.ripple{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:3px solid #ff7c6b;z-index:59;opacity:0;display:none}
+body.preview .ripple{display:block}
+.pvl{display:none}
+body.preview .pvl{display:block}
+.mside{left:660px;top:96px;width:300px;height:444px;background:#ffe7d9}
+.mcirc{left:690px;top:150px;width:250px;height:250px;border-radius:50%;background:#60e1d5}
+.mring{left:678px;top:138px;width:274px;height:274px;border-radius:50%;border:3px dashed #ff7c6b}
+.mdot{left:918px;top:118px;width:16px;height:16px;border-radius:50%;background:#ff6164}
+.maya{left:640px;top:152px;height:388px;z-index:3}
+@keyframes kb{from{scale:1}to{scale:1.07}}
+@keyframes flipout{from{transform:perspective(700px) rotateY(0)}to{transform:perspective(700px) rotateY(90deg)}}
+@keyframes flipin{from{transform:perspective(700px) rotateY(-90deg)}to{transform:perspective(700px) rotateY(0)}}
+@keyframes chevr{from{rotate:0deg}to{rotate:180deg}}
+.photo{border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(2,55,61,.18)}
+.photo img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.chip{display:flex;align-items:center;gap:8px;background:#defcf9;border:1.5px solid #60e1d5;border-radius:18px;padding:5px 14px 5px 10px;color:#034a52;font-size:13px;font-weight:600;white-space:nowrap}
+.chip svg{position:static!important}
+.tick{width:22px;height:22px;border-radius:50%;background:#00959a;box-shadow:0 0 0 2px #fff;z-index:8}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.08em;color:#00959a;text-transform:uppercase}
+.lyr{z-index:20}
+.dot{width:16px;height:16px;border-radius:50%;background:#ff6164;box-shadow:0 0 0 4px rgba(255,97,100,.25)}
+
+.slide{background:#f3f1ed}
+</style></head><body class="preview"><div class="slide">
+<div class="abs head"></div><div class="abs accent" data-a="wipe" data-t="0.52" data-d="0.4"></div><h1 data-a="wipe" data-t="0.52" data-d="0.5">What is an earnings call transcript?</h1><div class="abs photo " style="left:40px;top:106px;width:250px;height:386px" data-a="fade" data-t="0.72" data-d="0.6"><img src="../images/img-33-listening-call.jpg" style="object-position:center;animation:kb 60s 0s linear both"></div><div class="abs" style="left:310.0px;top:106px;width:301.0px;height:44px;border-radius:12px 12px 0 0;background:#fff;border:1.5px solid #034a52;box-shadow:0 2px 6px rgba(2,55,61,.08)" data-a="up" data-t="2.79" data-d="0.4"><div class="abs" style="left:8px;top:0;width:285.0px;height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14.5px;font-weight:600;color:#034a52;line-height:1.15"><span>The call</span></div></div><div class="abs pvl" style="left:310.0px;top:106px;width:301.0px;height:44px;border-radius:12px 12px 0 0;background:rgba(96,225,213,.22);z-index:6;opacity:0;animation:inn 0.12s 5.39s both, out 0.1s 5.79s forwards"></div><div class="abs pvl" style="left:310.0px;top:106px;width:301.0px;height:46px;border-radius:12px 12px 0 0;background:#034a52;z-index:5;opacity:0;animation:inn 0.15s 5.79s both, out 0.15s 23.16s forwards, glowt .9s 5.84s"><div class="abs" style="left:8px;top:0;width:285.0px;height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14.5px;font-weight:600;color:#fff;line-height:1.15"><span>The call</span></div></div><div class="abs tick pvl " style="left:587.0px;top:98px;animation:pop .35s 23.16s both"><svg class="abs ic24 " style="width:16px;height:16px;left:3px;top:3px" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="abs pvl lyr" style="left:310px;top:150px;width:610px;height:338px;background:#fff;border-radius:0 0 14px 14px;border-top:5px solid #034a52;box-shadow:0 6px 18px rgba(2,55,61,.14);opacity:0;animation:inn 0.3s 6.04s both, out 0.2s 23.16s forwards"><div class="abs" style="left:22px;top:18px;width:566px" data-a="up" data-t="6.36" data-d="0.4"><div class="abs" style="left:0;top:9px;width:7px;height:7px;border-radius:50%;background:#00959a"></div><div class="abs" style="left:16px;top:0;width:550px;font-size:17px;line-height:1.4;color:#02373d"><span>Investor call after each quarterly release</span></div></div><div class="abs" style="left:22px;top:49px;width:566px" data-a="up" data-t="9.53" data-d="0.4"><div class="abs" style="left:0;top:9px;width:7px;height:7px;border-radius:50%;background:#00959a"></div><div class="abs" style="left:16px;top:0;width:550px;font-size:17px;line-height:1.4;color:#02373d"><span>Discusses results, outlook, business environment and competition</span></div></div><div class="abs" style="left:22px;top:104px;width:566px" data-a="up" data-t="14.46" data-d="0.4"><div class="abs" style="left:0;top:9px;width:7px;height:7px;border-radius:50%;background:#00959a"></div><div class="abs" style="left:16px;top:0;width:550px;font-size:17px;line-height:1.4;color:#02373d"><span>Held from the same day to about <b>36 hours</b> after the release</span></div></div><div class="abs" style="left:22px;top:135px;width:566px" data-a="up" data-t="18.68" data-d="0.4"><div class="abs" style="left:0;top:9px;width:7px;height:7px;border-radius:50%;background:#00959a"></div><div class="abs" style="left:16px;top:0;width:550px;font-size:17px;line-height:1.4;color:#02373d"><span>Transcripts carry valuable information for investors</span></div></div></div><div class="abs" style="left:619.0px;top:106px;width:301.0px;height:44px;border-radius:12px 12px 0 0;background:#fff;border:1.5px solid #00959a;box-shadow:0 2px 6px rgba(2,55,61,.08)" data-a="up" data-t="2.91" data-d="0.4"><div class="abs" style="left:8px;top:0;width:285.0px;height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14.5px;font-weight:600;color:#034a52;line-height:1.15"><span>Where to find them</span></div></div><div class="abs pvl" style="left:619.0px;top:106px;width:301.0px;height:44px;border-radius:12px 12px 0 0;background:rgba(96,225,213,.22);z-index:6;opacity:0;animation:inn 0.12s 22.71s both, out 0.1s 23.11s forwards"></div><div class="abs pvl" style="left:619.0px;top:106px;width:301.0px;height:46px;border-radius:12px 12px 0 0;background:#034a52;z-index:5;opacity:0;animation:inn 0.15s 23.11s both, glowt .9s 23.16s"><div class="abs" style="left:8px;top:0;width:285.0px;height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14.5px;font-weight:600;color:#fff;line-height:1.15"><span>Where to find them</span></div></div><div class="abs tick pvl " style="left:896.0px;top:98px;animation:pop .35s 31.62s both"><svg class="abs ic24 " style="width:16px;height:16px;left:3px;top:3px" viewBox="0 0 24 24" stroke="#fff" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="abs pvl lyr" style="left:310px;top:150px;width:610px;height:338px;background:#fff;border-radius:0 0 14px 14px;border-top:5px solid #00959a;box-shadow:0 6px 18px rgba(2,55,61,.14);opacity:0;animation:inn 0.3s 23.36s both"><div class="abs" style="left:22px;top:18px;width:566px" data-a="up" data-t="25.14" data-d="0.4"><div class="abs" style="left:0;top:9px;width:7px;height:7px;border-radius:50%;background:#00959a"></div><div class="abs" style="left:16px;top:0;width:550px;font-size:17px;line-height:1.4;color:#02373d"><span>Company IR website, with the webcast</span></div></div><div class="abs" style="left:22px;top:49px;width:566px" data-a="up" data-t="27.76" data-d="0.4"><div class="abs" style="left:0;top:9px;width:7px;height:7px;border-radius:50%;background:#00959a"></div><div class="abs" style="left:16px;top:0;width:550px;font-size:17px;line-height:1.4;color:#02373d"><span>FactSet CallStreet</span></div></div><div class="abs" style="left:22px;top:80px;width:566px" data-a="up" data-t="29.45" data-d="0.4"><div class="abs" style="left:0;top:9px;width:7px;height:7px;border-radius:50%;background:#00959a"></div><div class="abs" style="left:16px;top:0;width:550px;font-size:17px;line-height:1.4;color:#02373d"><span>Bloomberg, LSEG</span></div></div></div><div class="abs chip" style="left:310px;top:498px" data-a="up" data-t="2.79" data-d="0.4"><svg class="abs ic24 " style="width:18px;height:18px;" viewBox="0 0 24 24" stroke="#00959a" stroke-width="1.8"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v6"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 11a1.5 1.5 0 0 1 3 0v3.5c0 3.6-2.4 6.5-6 6.5-2.4 0-3.7-1-5-2.8L4.6 15a1.5 1.5 0 0 1 2.3-1.9L9 15"/></svg><span>Click each tab to find out.</span></div>
+<img class="abs logo" src="../assets/logo-colour.png">
+<div class="footer"></div>
+
+</div><script>
+document.querySelectorAll('[data-a]').forEach(e=>{const a=e.dataset.a,t=e.dataset.t,d=e.dataset.d||0.5;
+ e.style.animation=`${a} ${d}s ${t}s both cubic-bezier(.2,.8,.2,1)`+(e.dataset.x?`,${e.dataset.x}`:'');});
+</script><script>window.SLIDE_CFG={"n": "33", "title": "What is an earnings call transcript?", "clips": [{"name": "base", "start": 0.3, "dur": 4.624, "src": "../media/vo/slide33_base.mp3"}, {"name": "L1_call", "start": 6.14, "dur": 16.118, "src": "../media/vo/slide33_L1_call.mp3"}, {"name": "L2_sources", "start": 23.46, "dur": 7.993, "src": "../media/vo/slide33_L2_sources.mp3"}], "clicks": [[5.79, 460, 128], [23.11, 769, 128]], "kind": "layers", "D": 33.02};</script><script src="../runtime.js"></script></body></html>

@@ -1,0 +1,90 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=960"><style>
+@import url("base.css");
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0);opacity:1}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes grow{from{scale:0;opacity:0}to{scale:1;opacity:1}}
+@keyframes zoom{from{scale:.6;opacity:0}to{scale:1;opacity:1}}
+@keyframes up{from{translate:0 22px;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes slider{from{translate:70px 0;opacity:0}to{translate:0 0;opacity:1}}
+@keyframes pop{0%{scale:.7;opacity:0}70%{scale:1.08;opacity:1}100%{scale:1;opacity:1}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,124,107,0)}40%{box-shadow:0 0 0 5px rgba(96,225,213,.9)}}
+@keyframes hand{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes sweep{0%{translate:var(--x0) 0;opacity:0}6%{opacity:1}57%{translate:var(--x1) 0}100%{translate:var(--x2) 0;opacity:1}}
+[data-a]{opacity:0}
+.noanim [data-a]{opacity:1}
+.pv{display:none}
+body.preview .pv{display:block}
+
+@keyframes hl{from{background-size:0% 100%;opacity:1}to{background-size:100% 100%;opacity:1}}
+@keyframes glowc{0%,100%{box-shadow:0 0 0 0 rgba(255,124,107,0)}35%{box-shadow:0 0 0 5px rgba(255,124,107,.85)}}
+@keyframes glowt{0%,100%{box-shadow:0 0 0 0 rgba(96,225,213,0)}35%{box-shadow:0 0 0 5px rgba(96,225,213,.95)}}
+@keyframes out{from{opacity:1}to{opacity:0}}
+@keyframes inn{from{opacity:0}to{opacity:1}}
+@keyframes lyrin{from{opacity:0;scale:.94}to{opacity:1;scale:1}}
+@keyframes clk{0%{scale:.2;opacity:.9}100%{scale:1.6;opacity:0}}
+@keyframes pulse{0%,100%{scale:1}50%{scale:1.12}}
+@keyframes slidel{from{translate:-60px 0;opacity:0}to{translate:0 0;opacity:1}}
+.hl{background-image:linear-gradient(#ffac88,#ffac88);background-repeat:no-repeat;background-position:0 88%;background-size:0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px;border-radius:3px}
+.hlt{background-image:linear-gradient(#60e1d5,#60e1d5)}
+.hl[data-a]{opacity:1}
+.head{left:0;top:0;width:960px;height:96px;background:#fff}
+.accent{left:40px;top:28px;width:6px;height:46px;border-radius:3px;background:linear-gradient(#00959a,#60e1d5)}
+h1{position:absolute;left:60px;top:26px;color:#034a52;font-weight:600;font-size:34px;line-height:46px;white-space:nowrap}
+.logo{left:40px;top:506px;height:20px}
+.ic24{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cur{position:absolute;width:26px;height:26px;z-index:60;left:0;top:0;display:none}
+body.preview .cur{display:block}
+.ripple{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:3px solid #ff7c6b;z-index:59;opacity:0;display:none}
+body.preview .ripple{display:block}
+.pvl{display:none}
+body.preview .pvl{display:block}
+.mside{left:660px;top:96px;width:300px;height:444px;background:#ffe7d9}
+.mcirc{left:690px;top:150px;width:250px;height:250px;border-radius:50%;background:#60e1d5}
+.mring{left:678px;top:138px;width:274px;height:274px;border-radius:50%;border:3px dashed #ff7c6b}
+.mdot{left:918px;top:118px;width:16px;height:16px;border-radius:50%;background:#ff6164}
+.maya{left:640px;top:152px;height:388px;z-index:3}
+.slide{background:#f3f1ed}
+.submit{left:830px;top:486px;height:36px;padding:0 20px;border-radius:18px;background:#034a52;color:#fff;font-size:14px;font-weight:600;line-height:36px;z-index:30}
+.dim{left:0;top:0;width:960px;height:540px;background:rgba(2,55,61,.5)}
+.fb{left:213px;top:150px;width:534px;height:262px;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 14px 36px rgba(2,55,61,.35)}
+.fbbar{left:0;top:0;width:534px;height:8px}
+.fbic{left:26px;top:26px;width:46px;height:46px;border-radius:50%}
+.fbt{left:86px;top:30px;font-size:26px;font-weight:700;color:#034a52}
+.fbx{left:34px;top:92px;width:466px;font-size:15px;line-height:21px;color:#1d1d1b}
+.cont{left:184px;top:204px;width:166px;height:40px;border-radius:20px;background:#ffac88;color:#02373d;font-weight:700;font-size:15px;line-height:40px;text-align:center}
+@keyframes subon{to{background:#00959a}}@keyframes conton{to{background:#ff7c6b}}.qtitle{left:60px;top:22px;width:860px;color:#034a52;font-size:21px;line-height:29px}
+.qtitle b{font-weight:700;color:#00959a}
+.opt{left:40px;width:600px;height:64px;border-radius:14px;background:#fff;border:2px solid #d7d3d0}
+.opt.sel{border-color:#00959a;background:#defcf9;box-shadow:0 0 0 3px rgba(96,225,213,.6)}
+.rad{left:20px;top:20px;width:20px;height:20px;border-radius:50%;border:2px solid #747271;background:#fff}
+.rad.on{border-color:#00959a;box-shadow:inset 0 0 0 4px #fff;background:#00959a}
+.ol{left:54px;top:12px;width:36px;height:36px;border-radius:10px;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
+.ot{left:104px;top:0;height:60px;width:440px;display:flex;align-items:center;font-size:17px;color:#1d1d1b;font-weight:500}
+.side11{left:672px;top:120px;width:288px;height:420px;background:#034a52}
+.ring11{left:690px;top:160px;width:252px;height:252px;border-radius:50%;border:3px dashed #60e1d5}
+.circ11{left:708px;top:178px;width:216px;height:216px;border-radius:50%;background:#00959a}
+.tile11{width:86px;height:92px;border-radius:12px;background:#fff;box-shadow:0 8px 18px rgba(2,55,61,.3)}
+.qbub11{left:872px;top:172px;width:44px;height:44px;border-radius:50%;background:#ffac88;color:#02373d;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center}</style></head><style>
+.rtitle{left:60px;top:30px;font-size:30px;font-weight:700;color:#034a52}
+.rcard{width:250px;height:156px;border-radius:16px;background:#fff;box-shadow:0 8px 22px rgba(2,55,61,.14);border-top:6px solid #00959a}
+.rcard.c2{border-top-color:#60e1d5}
+.rlab{left:0;top:16px;width:250px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.12em;color:#02373d}
+.rval{left:0;top:40px;width:250px;height:56px;text-align:center;font-size:44px;line-height:56px;font-weight:800;color:#034a52}
+.rline{left:38px;top:104px;width:174px;height:2px;background:#defcf9}
+.rpass{left:0;top:116px;width:250px;text-align:center;font-size:12.5px;font-weight:600;letter-spacing:.06em;color:#5b6b6c}
+.ricon{left:300px;top:132px;width:80px;height:80px;border-radius:50%}
+.rmsg{left:40px;top:222px;width:600px;text-align:center;font-size:24px;font-weight:700;color:#034a52}
+.rbtn{top:458px;height:40px;width:150px;border-radius:20px;font-size:15px;font-weight:700;line-height:40px;text-align:center;z-index:6}
+.rbtn.rev{background:#034a52;color:#fff}.rbtn.ret{background:#ffac88;color:#02373d}
+.rsl .rval{opacity:1}
+</style><body class="preview"><div class="slide">
+<div class="abs head" style="height:120px"></div><div class="abs accent" style="height:46px" data-a="wipe" data-t="0.30" data-d="0.4"></div><div class="abs rtitle" data-a="wipe" data-t="0.30" data-d="0.5">Quiz Results</div>
+<div class="abs rcard" style="left:70px;top:278px" data-a="up" data-t="1.00" data-d="0.5"><div class="abs rlab">YOUR SCORE</div><div class="abs rval rval-ph"></div><div class="abs rline"></div><div class="abs rpass">PASSING SCORE: <span class="v-passpct">80%</span></div></div><div class="abs rcard c2" style="left:350px;top:278px" data-a="up" data-t="1.20" data-d="0.5"><div class="abs rlab">YOUR POINTS</div><div class="abs rval rval-ph"></div><div class="abs rline"></div><div class="abs rpass">PASSING POINTS: <span class="v-passpts">136</span></div></div>
+<div class="abs side11" data-a="fade" data-t="0.40" data-d="0.4"></div><div class="abs ring11" data-a="grow" data-t="0.50" data-d="0.6"></div><div class="abs circ11" data-a="grow" data-t="0.60" data-d="0.6"></div><img class="abs" style="left:658px;top:160px;height:380px;z-index:5" src="../assets/maya-02-present-badge.png" data-a="slider" data-t="0.70" data-d="0.6">
+<div class="abs pvl rsl rs-succ" style="left:0;top:0;width:960px;height:540px;z-index:20;opacity:0;animation:inn .3s 1.3s both"><div class="abs ricon" style="background:#00959a" data-a="pop" data-t="1.40" data-d="0.5"><svg class="abs" style="width:44px;height:44px;left:18px;top:18px" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><div class="abs rmsg" data-a="up" data-t="1.55" data-d="0.4">Nice job, you passed!</div><div class="abs rval v-pct" style="left:70px;top:318px;width:250px">88%</div><div class="abs rval v-pts" style="left:350px;top:318px;width:250px">150</div><div data-a="fade" data-t="1.80" data-d="0.4"><div class="abs rbtn rev" style="left:265px">Review Quiz</div></div></div><div class="abs pvl rsl rs-fail" style="left:0;top:0;width:960px;height:540px;z-index:20;display:none"><div class="abs ricon" style="background:#ff7c6b" data-a="pop" data-t="1.40" data-d="0.5"><svg class="abs" style="width:44px;height:44px;left:18px;top:18px" viewBox="0 0 24 24" fill="none" stroke="#02373d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7L7 17"/></svg></div><div class="abs rmsg" data-a="up" data-t="1.55" data-d="0.4">Sorry, you didn't pass.</div><div class="abs rval v-pct" style="left:70px;top:318px;width:250px">59%</div><div class="abs rval v-pts" style="left:350px;top:318px;width:250px">100</div><div data-a="fade" data-t="1.80" data-d="0.4"><div class="abs rbtn rev" style="left:185px">Review Quiz</div><div class="abs rbtn ret" style="left:345px">Retry Quiz</div></div></div>
+<img class="abs logo" src="../assets/logo-colour.png">
+<div class="footer"></div>
+</div><script>
+document.querySelectorAll('[data-a]').forEach(e=>{const a=e.dataset.a,t=e.dataset.t,d=e.dataset.d||0.5;
+ e.style.animation=`${a} ${d}s ${t}s both cubic-bezier(.2,.8,.2,1)`+(e.dataset.x?`,${e.dataset.x}`:'');});
+</script><script>window.SLIDE_CFG={"n": "68", "title": "Quiz Results", "clips": [], "clicks": [], "kind": "results"};</script><script src="../runtime.js"></script></body></html>
