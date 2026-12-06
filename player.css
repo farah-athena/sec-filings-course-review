@@ -84,3 +84,13 @@ body.nofs #fsBtn{display:none}
   body.compact .navbtn{height:44px;min-width:48px;padding:0 12px}
   body.narrow #fsBtn{display:none}
 }
+/* v4: Next gate, "Click Next to continue" prompt, restricted menu */
+.navbtn.next.locked{background:#5f7f83;color:#c9d6d7;cursor:not-allowed}
+@media (hover:hover){.navbtn.next.locked:hover{background:#5f7f83}}
+.navbtn.next.locked:active{background:#5f7f83}
+#nextPrompt{position:absolute;right:24px;bottom:16px;z-index:25;display:flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 14px;border-radius:16px;background:#034a52;color:#fff;font:600 14px/32px "Public Sans",Arial,sans-serif;box-shadow:0 4px 14px rgba(2,55,61,.28);opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease;pointer-events:none;cursor:pointer}
+#nextPrompt.on{opacity:1;transform:none;pointer-events:auto}
+#nextPrompt .dot{width:8px;height:8px;border-radius:50%;background:#60e1d5}
+#nextPrompt svg{width:16px;height:16px;fill:none;stroke:#ffac88;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+#menuList li.locked button{color:#9aa9ab;cursor:not-allowed}
+#menuList li.locked button .no{color:#b9c4c5}

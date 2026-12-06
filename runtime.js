@@ -11,7 +11,8 @@ const log=(...a)=>{ if(PL&&PL.log) PL.log('['+C.n+'] '+a.join(' ')); };
 D.getAnimations().forEach(a=>{try{a.pause();a.currentTime=0;}catch(e){}});
 const EPS=0.011;
 (C.clips||[]).forEach(c=>{ c.src=new URL(c.src,location.href).href; });
-const SL=W.SL={cfg:C,ready:false,segs:[],active:null,playing:false,local:0,hot:[],visited:{},log:[]};
+const SL=W.SL={cfg:C,ready:false,segs:[],active:null,playing:false,local:0,hot:[],visited:{},log:[],gate:{open:false,baseDone:false}};
+const REVISIT=!!(PL&&PL.done&&PL.done.has(C.n)); // slide already completed earlier: Next open, free seeking
 function nameOf(a){return a.animationName||(a.id||'');}
 function timing(a){const t=a.effect.getTiming();return {delay:(t.delay||0)/1000,dur:(typeof t.duration==='number'?t.duration:0)/1000,iter:t.iterations};}
 function effOpacity(el){let o=1;for(let e=el;e&&e!==D.documentElement;e=e.parentElement){const cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden')return 0;o*=parseFloat(cs.opacity);if(o<0.02)return 0;}return o;}
@@ -37,11 +38,13 @@ function frame(now){
   if(seg&&SL.playing){
     SL.local+=dt;
     wantAudio();
+    if(SL.local>(seg.maxSeen||0)) seg.maxSeen=Math.min(SL.local,seg.dur);
     if(SL.local>=seg.dur){SL.local=seg.dur;SL.playing=false;applySeg(seg,SL.local);segEnded(seg);if(PL)PL.stopAudio(C.n);}
     else applySeg(seg,SL.local);
     if(seg.video) syncVideo(seg);
   } else if(seg&&seg.video) syncVideo(seg);
   if(PL&&PL.timeline) PL.timeline(C.n,seg?SL.local:0,seg?seg.dur:0,SL.playing,seg?seg.label:'');
+  if(SL.ready&&SL.started) checkGate();
   requestAnimationFrame(frame);
 }
 // ---------------------------------------------------------------- segments
@@ -58,6 +61,7 @@ function finishSeg(seg){ setSeg(seg,seg.dur); markVisited(seg); }
 function hideTransient(seg){ for(const a of seg.transAnims){try{a.currentTime=0;}catch(e){}} }
 function markVisited(seg){ if(seg.kind!=='click'&&seg.kind!=='auto')return; if(!seg.started)return; seg.visited=true; for(const tk of SL.ticks) if(tk.owner===seg&&!tk.done) popTick(tk); }
 function segEnded(seg){
+  seg.complete=true; seg.maxSeen=seg.dur; if(seg.kind==='base') SL.gate.baseDone=true;
   if(seg.kind==='click'||seg.kind==='auto') markVisited(seg);
   if(seg.onEnd) seg.onEnd();
   // auto layers (e.g. "Which number would you trust?") once every click layer is visited
@@ -71,7 +75,7 @@ function segEnded(seg){
 function activate(seg,opt={}){
   const prev=SL.active;
   if(prev&&prev!==seg){
-    if(prev.kind==='base') { setSeg(prev,prev.dur); }
+    if(prev.kind==='base') { setSeg(prev,prev.dur); SL.gate.baseDone=true; /* learner moved on to a layer */ }
     else finishSeg(prev);
     if(prev.onLeave) prev.onLeave();
   }
@@ -88,11 +92,32 @@ function activate(seg,opt={}){
   refreshHot();
 }
 SL.activate=activate;
+// ---------------------------------------------------------------- Next gate
+// Next opens when the base narration has played AND every click layer has been opened (auto layers must have played too).
+// Question slides: when the answer has been submitted. Results slide: immediately. A completed slide stays open on revisits.
+function gateReady(){
+  const k=C.kind;
+  if(k==='results') return true;
+  if(PL&&PL.quiz&&PL.quiz.review) return true;
+  if(k==='mcq'||k==='dragdrop') return SL.result!==undefined;
+  if(!SL.gate.baseDone) return false;
+  return SL.segs.every(s=>(s.kind!=='click'&&s.kind!=='auto')||s.visited);
+}
+function checkGate(){
+  if(SL.gate.open) return;
+  if(REVISIT){ SL.gate.open=true; if(PL&&PL.gateOpen) PL.gateOpen(C.n,{cue:false}); return; }
+  if(SL.playing&&!(C.kind==='mcq'||C.kind==='dragdrop'||C.kind==='results')) return;   // let the current narration finish first
+  if(!gateReady()) return;
+  SL.gate.open=true; SL.gate.at=performance.now(); log('gate open');
+  const q=(C.kind==='mcq'||C.kind==='dragdrop'||C.kind==='results');
+  if(PL&&PL.gateOpen) PL.gateOpen(C.n,{cue:!q});
+}
+SL.checkGate=checkGate;
 // ---------------------------------------------------------------- player API
 SL.play=function(){ if(!SL.active)return; if(SL.local>=SL.active.dur-0.01){ SL.local=0; applySeg(SL.active,0);} SL.playing=true; failTok=null; };
 SL.pause=function(){ SL.playing=false; if(PL)PL.stopAudio(C.n); };
 SL.toggle=function(){ log('toggle '+(SL.playing?'pause':'play')); SL.playing?SL.pause():SL.play(); };
-SL.seek=function(t){ const seg=SL.active; if(!seg)return; SL.local=Math.max(0,Math.min(seg.dur,t)); applySeg(seg,SL.local); failTok=null; if(PL){ const st=PL.audioState(C.n,seg.clip&&seg.clip.src); if(st.mine&&seg.clip){ const w=SL.local-(seg.clip.start-seg.S); if(w>=0&&w<seg.clip.dur) PL.seekAudio(C.n,w); else PL.stopAudio(C.n);} } if(seg.video)syncVideo(seg,true); };
+SL.seek=function(t,force){ const seg=SL.active; if(!seg)return; let lim=seg.dur; if(!force&&!REVISIT&&!seg.complete) lim=Math.max(SL.local,seg.maxSeen||0); if(force) seg.maxSeen=Math.max(seg.maxSeen||0,Math.min(t,seg.dur)); SL.local=Math.max(0,Math.min(lim,t)); applySeg(seg,SL.local); failTok=null; if(PL){ const st=PL.audioState(C.n,seg.clip&&seg.clip.src); if(st.mine&&seg.clip){ const w=SL.local-(seg.clip.start-seg.S); if(w>=0&&w<seg.clip.dur) PL.seekAudio(C.n,w); else PL.stopAudio(C.n);} } if(seg.video)syncVideo(seg,true); };
 SL.start=function(){ if(SL.started)return; SL.started=true; activate(SL.base); };
 SL.stop=function(){ SL.playing=false; if(PL)PL.stopAudio(C.n); const v=D.querySelector('video'); if(v)v.pause(); };
 // ---------------------------------------------------------------- hotspots
@@ -226,7 +251,7 @@ function closeLayer(){
 SL.closeLayer=closeLayer;
 SL.visibleLayers=function(){ return SL.segs.filter(s=>s.transAnims&&s.transAnims.length&&s.transAnims.some(a=>{const t=a.effect.target; return t.__trans===s&&effOpacity(t)>0.3;})).map(s=>s.label); };
 SL.effOpacity=effOpacity;
-SL.info=function(){ return {n:C.n,kind:C.kind,active:SL.active&&SL.active.label,activeKind:SL.active&&SL.active.kind,playing:SL.playing,local:SL.local,dur:SL.active&&SL.active.dur,
+SL.info=function(){ return {n:C.n,kind:C.kind,gate:SL.gate.open,baseDone:SL.gate.baseDone,maxSeen:SL.active&&(SL.active.maxSeen||0),active:SL.active&&SL.active.label,activeKind:SL.active&&SL.active.kind,playing:SL.playing,local:SL.local,dur:SL.active&&SL.active.dur,
   hot:SL.hot.map(h=>({id:h.id,en:h.enabled})),segs:SL.segs.map(s=>({kind:s.kind,label:s.label,started:!!s.started,visited:!!s.visited,clip:s.clip&&s.clip.src})),vis:SL.visibleLayers(),
   ticks:SL.ticks.map(t=>({owner:t.owner&&t.owner.label,done:!!t.done}))}; };
 // ---------------------------------------------------------------- video (slide 1)
