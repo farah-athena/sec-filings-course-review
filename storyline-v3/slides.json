@@ -82,7 +82,7 @@ null
 "g": "4c1c7804-35b0-4fb4-9c3a-862a9823756d",
 "name": "Text 0",
 "wrap": "true",
-"html": "<div style=\"font-size:17.33px;text-align:left\"><span style=\"font-size:17.33px;color:#DEFCF9\">Reading financial reports with an analyst&#x27;s eye: reporting quality, US GAAP vs IFRS, and the filings that matter</span></div>"
+"html": "<div style=\"font-size:17.33px;text-align:left\"><span style=\"font-size:17.33px;color:#FFFFFF\">Reading financial reports with an analyst&#x27;s eye: reporting quality, US GAAP vs IFRS, and the filings that matter</span></div>"
 },
 {
 "tag": "textBox",
@@ -120,7 +120,7 @@ null
 "html": "<div style=\"font-size:18.67px;text-align:left\"><span style=\"font-size:18.67px;font-weight:700;color:#FFFFFF\">Start the course</span></div>",
 "states": {
 "Normal": "#FFAC88",
-"Hover": null,
+"Hover": "#FFB89A",
 "Down": null,
 "Visited": null,
 "Disabled": null
@@ -131,7 +131,8 @@ null
 "jumpToSlide"
 ]
 ],
-"show": []
+"show": [],
+"hide": []
 },
 {
 "tag": "aisound",
@@ -182,7 +183,7 @@ null
 0.5,
 null
 ],
-"start": 2.78,
+"start": 0.3,
 "g": "eca14978-e38c-46ec-b190-d6c39cecf7d1",
 "name": "Text 0",
 "wrap": "true",
@@ -199,7 +200,7 @@ null
 0.5,
 null
 ],
-"start": 4.0,
+"start": 0.8,
 "g": "89ac60ba-c01a-4620-bfe1-3f461899aa6e",
 "name": "Text 1",
 "wrap": "true",
@@ -229,17 +230,17 @@ null
 0.4,
 null
 ],
-"start": 5.38,
-"g": "c0eb2026-e129-43cc-bbc5-81a7014b2294",
+"start": 1.2,
+"g": "a3d91796-8b21-44c5-b0d7-96868acd8f09",
 "name": "Objective card 1",
 "wrap": "none",
 "fill": "#034A52",
 "html": "<div style=\"font-size:53.33px;text-align:left\"><span style=\"font-size:53.33px;font-weight:700;color:#FFFFFF\">1</span></div>",
 "states": {
 "Normal": "#034A52",
-"Hover": null,
+"Hover": "#29656C",
 "Down": null,
-"Visited": "#5F6B6D",
+"Visited": "#4F8086",
 "Disabled": null
 },
 "trig": [
@@ -253,8 +254,9 @@ null
 ]
 ],
 "show": [
-"72c5f2b4-b7e6-4578-8b2e-1cc958044d0e"
-]
+"73d26556-bb00-465f-aac6-60eecab9056c"
+],
+"hide": []
 },
 {
 "tag": "btn",
@@ -267,17 +269,17 @@ null
 0.4,
 null
 ],
-"start": 5.53,
-"g": "ef583d22-7ef6-4181-9ecd-24a52a184666",
+"start": 1.5,
+"g": "6a290ceb-dd49-435f-8e5e-c53e8e2f33bf",
 "name": "Objective card 2",
 "wrap": "none",
 "fill": "#00959A",
-"html": "<div style=\"font-size:53.33px;text-align:left\"><span style=\"font-size:53.33px;font-weight:700;color:#FFFFFF\">2</span></div>",
+"html": "<div style=\"font-size:53.33px;text-align:left\"><span style=\"font-size:53.33px;font-weight:700;color:#02373D\">2</span></div>",
 "states": {
 "Normal": "#00959A",
-"Hover": null,
+"Hover": "#26A5A9",
 "Down": null,
-"Visited": "#5F6B6D",
+"Visited": "#4DB5B8",
 "Disabled": null
 },
 "trig": [
@@ -291,8 +293,9 @@ null
 ]
 ],
 "show": [
-"4a6a1724-a146-4a29-ac86-6136738ba222"
-]
+"fa71c09e-e62e-4cb9-a94e-2e38f1d2418b"
+],
+"hide": []
 },
 {
 "tag": "btn",
@@ -305,17 +308,17 @@ null
 0.4,
 null
 ],
-"start": 5.68,
-"g": "9a282b8a-2908-4eac-8dee-31f2161b55ae",
+"start": 1.799,
+"g": "dc4b75ad-ff87-433f-ac8e-76a7792e1b2e",
 "name": "Objective card 3",
 "wrap": "none",
 "fill": "#60E1D5",
 "html": "<div style=\"font-size:53.33px;text-align:left\"><span style=\"font-size:53.33px;font-weight:700;color:#02373D\">3</span></div>",
 "states": {
 "Normal": "#60E1D5",
-"Hover": null,
+"Hover": "#78E6DB",
 "Down": null,
-"Visited": "#5F6B6D",
+"Visited": "#90EAE2",
 "Disabled": null
 },
 "trig": [
@@ -329,8 +332,9 @@ null
 ]
 ],
 "show": [
-"9aad69f8-f7e0-4b80-adbb-9d95512606d8"
-]
+"3da8ac5d-acb6-4492-8567-349c277eb9fc"
+],
+"hide": []
 },
 {
 "tag": "btn",
@@ -343,17 +347,17 @@ null
 0.4,
 null
 ],
-"start": 5.83,
-"g": "941eb052-bef9-4eb7-a83c-3bb3406345ee",
+"start": 2.099,
+"g": "0e2595c4-2712-4554-bc71-88a2eca9b470",
 "name": "Objective card 4",
 "wrap": "none",
 "fill": "#FFAC88",
 "html": "<div style=\"font-size:53.33px;text-align:left\"><span style=\"font-size:53.33px;font-weight:700;color:#02373D\">4</span></div>",
 "states": {
 "Normal": "#FFAC88",
-"Hover": null,
+"Hover": "#FFB89A",
 "Down": null,
-"Visited": "#5F6B6D",
+"Visited": "#FFC5AC",
 "Disabled": null
 },
 "trig": [
@@ -367,8 +371,9 @@ null
 ]
 ],
 "show": [
-"0103bbfd-9853-4048-b1d7-8a86aad260ba"
-]
+"445670ad-b3a7-435a-9734-87b8092d4d55"
+],
+"hide": []
 },
 {
 "tag": "btn",
@@ -381,17 +386,17 @@ null
 0.4,
 null
 ],
-"start": 5.979,
-"g": "c4e3c6f4-c723-4737-9190-09fc017363d8",
+"start": 2.4,
+"g": "54a89d64-f050-4f16-bc12-9c4689908e0c",
 "name": "Objective card 5",
 "wrap": "none",
 "fill": "#FF7C6B",
 "html": "<div style=\"font-size:53.33px;text-align:left\"><span style=\"font-size:53.33px;font-weight:700;color:#02373D\">5</span></div>",
 "states": {
 "Normal": "#FF7C6B",
-"Hover": null,
+"Hover": "#FF9081",
 "Down": null,
-"Visited": "#5F6B6D",
+"Visited": "#FFA397",
 "Disabled": null
 },
 "trig": [
@@ -405,8 +410,9 @@ null
 ]
 ],
 "show": [
-"7012100b-b95f-45d5-ac3f-2e3b433e0931"
-]
+"6f0fa7c8-1666-424c-869d-0707c5466a3f"
+],
+"hide": []
 },
 {
 "tag": "btn",
@@ -419,17 +425,17 @@ null
 0.4,
 null
 ],
-"start": 6.13,
-"g": "b4c9ce6a-a581-4768-a66c-f1e80933e323",
+"start": 2.7,
+"g": "5e630be0-d32c-468f-bc6a-2029458f2580",
 "name": "Objective card 6",
 "wrap": "none",
 "fill": "#FF6164",
-"html": "<div style=\"font-size:53.33px;text-align:left\"><span style=\"font-size:53.33px;font-weight:700;color:#FFFFFF\">6</span></div>",
+"html": "<div style=\"font-size:53.33px;text-align:left\"><span style=\"font-size:53.33px;font-weight:700;color:#02373D\">6</span></div>",
 "states": {
 "Normal": "#FF6164",
-"Hover": null,
+"Hover": "#FF797B",
 "Down": null,
-"Visited": "#5F6B6D",
+"Visited": "#FF9092",
 "Disabled": null
 },
 "trig": [
@@ -443,25 +449,26 @@ null
 ]
 ],
 "show": [
-"dcada34d-757c-4e8d-bad7-33af80489494"
-]
+"0cf1c476-be4d-4ca3-b571-a72ae7aba251"
+],
+"hide": []
 }
 ],
 "layers": [
 {
-"g": "72c5f2b4-b7e6-4578-8b2e-1cc958044d0e",
+"g": "73d26556-bb00-465f-aac6-60eecab9056c",
 "name": "Objective 1",
 "els": [
 {
 "tag": "roundRect",
-"l": 260.0,
-"t": 130.0,
-"w": 210.0,
-"h": 176.0,
+"l": 330.0,
+"t": 168.0,
+"w": 520.0,
+"h": 252.0,
 "anim": null,
 "start": 0.0,
 "g": "0f7d6b15-60e1-40de-9c28-abdc5fc26eda",
-"name": "Company A",
+"name": "Objective 1 popup",
 "wrap": "none",
 "fill": "#FFFFFF",
 "line": "#034A52",
@@ -469,10 +476,10 @@ null
 },
 {
 "tag": "oval",
-"l": 272.0,
-"t": 144.0,
-"w": 30.0,
-"h": 30.0,
+"l": 354.0,
+"t": 192.0,
+"w": 44.0,
+"h": 44.0,
 "anim": [
 "fade",
 0.3,
@@ -488,10 +495,10 @@ null
 },
 {
 "tag": "textBox",
-"l": 272.0,
-"t": 144.0,
-"w": 30.0,
-"h": 30.0,
+"l": 354.0,
+"t": 192.0,
+"w": 44.0,
+"h": 44.0,
 "anim": [
 "fade",
 0.3,
@@ -501,41 +508,72 @@ null
 "g": "eea25a26-9a71-4189-8abd-718d41e5e234",
 "name": "Text 3",
 "wrap": "true",
-"html": "<div style=\"font-size:14.67px;text-align:center\"><span style=\"font-size:14.67px;font-weight:700;color:#FFFFFF\">1</span></div>"
+"html": "<div style=\"font-size:21.33px;text-align:center\"><span style=\"font-size:21.33px;font-weight:700;color:#FFFFFF\">1</span></div>"
 },
 {
 "tag": "textBox",
-"l": 270.0,
-"t": 180.0,
-"w": 190.0,
-"h": 110.0,
+"l": 354.0,
+"t": 250.0,
+"w": 472.0,
+"h": 102.0,
 "anim": [
 "fade",
 0.3,
 null
 ],
-"start": 0.2,
+"start": 0.15,
 "g": "4a396569-3693-455c-b9b1-50771cff8476",
 "name": "Text 4",
 "wrap": "true",
-"html": "<div style=\"font-size:14.00px;text-align:left\"><span style=\"font-size:14.00px;color:#02373D\">Place a company&#x27;s reported results on the financial reporting quality spectrum and name the red flags at each level</span></div>"
+"html": "<div style=\"font-size:21.33px;text-align:left\"><span style=\"font-size:21.33px;color:#02373D\">Place a company&#x27;s reported results on the financial reporting quality spectrum and name the red flags at each level</span></div>"
+},
+{
+"tag": "btn",
+"l": 716.0,
+"t": 362.0,
+"w": 110.0,
+"h": 40.0,
+"anim": null,
+"start": 0.15,
+"g": "987466a5-7582-4cb3-a86f-c630c1e61ecb",
+"name": "Close",
+"wrap": "none",
+"fill": "#034A52",
+"html": "<div style=\"font-size:18.67px;text-align:left\"><span style=\"font-size:16.00px;font-weight:700;color:#FFFFFF\">Close</span></div>",
+"states": {
+"Normal": "#034A52",
+"Hover": "#29656C",
+"Down": null,
+"Visited": null,
+"Disabled": null
+},
+"trig": [
+[
+"OnClick",
+"hideSubSlide"
+]
+],
+"show": [],
+"hide": [
+"73d26556-bb00-465f-aac6-60eecab9056c"
+]
 }
 ]
 },
 {
-"g": "4a6a1724-a146-4a29-ac86-6136738ba222",
+"g": "fa71c09e-e62e-4cb9-a94e-2e38f1d2418b",
 "name": "Objective 2",
 "els": [
 {
 "tag": "roundRect",
-"l": 485.0,
-"t": 130.0,
-"w": 210.0,
-"h": 176.0,
+"l": 330.0,
+"t": 168.0,
+"w": 520.0,
+"h": 252.0,
 "anim": null,
 "start": 0.0,
-"g": "76734aa9-f6a1-416c-8c7d-2cd095e84cec",
-"name": "Company A",
+"g": "c059b63e-e76c-4791-b542-9dd3c306771f",
+"name": "Objective 2 popup",
 "wrap": "none",
 "fill": "#FFFFFF",
 "line": "#00959A",
@@ -543,10 +581,10 @@ null
 },
 {
 "tag": "oval",
-"l": 497.0,
-"t": 144.0,
-"w": 30.0,
-"h": 30.0,
+"l": 354.0,
+"t": 192.0,
+"w": 44.0,
+"h": 44.0,
 "anim": [
 "fade",
 0.3,
@@ -562,10 +600,10 @@ null
 },
 {
 "tag": "textBox",
-"l": 497.0,
-"t": 144.0,
-"w": 30.0,
-"h": 30.0,
+"l": 354.0,
+"t": 192.0,
+"w": 44.0,
+"h": 44.0,
 "anim": [
 "fade",
 0.3,
@@ -575,41 +613,72 @@ null
 "g": "71dfecc4-85dc-4bc0-8c83-fdd990275d92",
 "name": "Text 6",
 "wrap": "true",
-"html": "<div style=\"font-size:14.67px;text-align:center\"><span style=\"font-size:14.67px;font-weight:700;color:#FFFFFF\">2</span></div>"
+"html": "<div style=\"font-size:21.33px;text-align:center\"><span style=\"font-size:21.33px;font-weight:700;color:#FFFFFF\">2</span></div>"
 },
 {
 "tag": "textBox",
-"l": 495.0,
-"t": 180.0,
-"w": 190.0,
-"h": 110.0,
+"l": 354.0,
+"t": 250.0,
+"w": 472.0,
+"h": 102.0,
 "anim": [
 "fade",
 0.3,
 null
 ],
-"start": 0.2,
+"start": 0.15,
 "g": "5200b44d-e18a-4d7f-a5d5-8bc7bc86173d",
 "name": "Text 7",
 "wrap": "true",
-"html": "<div style=\"font-size:14.00px;text-align:left\"><span style=\"font-size:14.00px;color:#02373D\">Explain the main differences between US GAAP and IFRS and why they matter when comparing companies</span></div>"
+"html": "<div style=\"font-size:21.33px;text-align:left\"><span style=\"font-size:21.33px;color:#02373D\">Explain the main differences between US GAAP and IFRS and why they matter when comparing companies</span></div>"
+},
+{
+"tag": "btn",
+"l": 716.0,
+"t": 362.0,
+"w": 110.0,
+"h": 40.0,
+"anim": null,
+"start": 0.15,
+"g": "8805fa9c-5356-41fd-9d6d-e9dcdc6a1f03",
+"name": "Close",
+"wrap": "none",
+"fill": "#034A52",
+"html": "<div style=\"font-size:18.67px;text-align:left\"><span style=\"font-size:16.00px;font-weight:700;color:#FFFFFF\">Close</span></div>",
+"states": {
+"Normal": "#034A52",
+"Hover": "#29656C",
+"Down": null,
+"Visited": null,
+"Disabled": null
+},
+"trig": [
+[
+"OnClick",
+"hideSubSlide"
+]
+],
+"show": [],
+"hide": [
+"fa71c09e-e62e-4cb9-a94e-2e38f1d2418b"
+]
 }
 ]
 },
 {
-"g": "9aad69f8-f7e0-4b80-adbb-9d95512606d8",
+"g": "3da8ac5d-acb6-4492-8567-349c277eb9fc",
 "name": "Objective 3",
 "els": [
 {
 "tag": "roundRect",
-"l": 710.0,
-"t": 130.0,
-"w": 210.0,
-"h": 176.0,
+"l": 330.0,
+"t": 168.0,
+"w": 520.0,
+"h": 252.0,
 "anim": null,
 "start": 0.0,
-"g": "a1893ba3-5560-48ab-af0b-e0b8d935b77c",
-"name": "Company A",
+"g": "81889fe9-fd13-495b-b087-73bb2a29b0e8",
+"name": "Objective 3 popup",
 "wrap": "none",
 "fill": "#FFFFFF",
 "line": "#60E1D5",
@@ -617,10 +686,10 @@ null
 },
 {
 "tag": "oval",
-"l": 722.0,
-"t": 144.0,
-"w": 30.0,
-"h": 30.0,
+"l": 354.0,
+"t": 192.0,
+"w": 44.0,
+"h": 44.0,
 "anim": [
 "fade",
 0.3,
@@ -636,10 +705,10 @@ null
 },
 {
 "tag": "textBox",
-"l": 722.0,
-"t": 144.0,
-"w": 30.0,
-"h": 30.0,
+"l": 354.0,
+"t": 192.0,
+"w": 44.0,
+"h": 44.0,
 "anim": [
 "fade",
 0.3,
@@ -649,41 +718,72 @@ null
 "g": "827e6a92-0f83-4873-828d-8e7a632cc7af",
 "name": "Text 9",
 "wrap": "true",
-"html": "<div style=\"font-size:14.67px;text-align:center\"><span style=\"font-size:14.67px;font-weight:700;color:#02373D\">3</span></div>"
+"html": "<div style=\"font-size:21.33px;text-align:center\"><span style=\"font-size:21.33px;font-weight:700;color:#02373D\">3</span></div>"
 },
 {
 "tag": "textBox",
-"l": 720.0,
-"t": 180.0,
-"w": 190.0,
-"h": 90.0,
+"l": 354.0,
+"t": 250.0,
+"w": 472.0,
+"h": 70.0,
 "anim": [
 "fade",
 0.3,
 null
 ],
-"start": 0.2,
+"start": 0.15,
 "g": "7b956ef1-ff34-4201-bf59-6f5a413e6ecd",
 "name": "Text 10",
 "wrap": "true",
-"html": "<div style=\"font-size:14.00px;text-align:left\"><span style=\"font-size:14.00px;color:#02373D\">Describe the role of the SEC and why filings are the primary source for analysts</span></div>"
+"html": "<div style=\"font-size:21.33px;text-align:left\"><span style=\"font-size:21.33px;color:#02373D\">Describe the role of the SEC and why filings are the primary source for analysts</span></div>"
+},
+{
+"tag": "btn",
+"l": 716.0,
+"t": 362.0,
+"w": 110.0,
+"h": 40.0,
+"anim": null,
+"start": 0.15,
+"g": "25773e41-4b90-4968-aa6a-c969477c8731",
+"name": "Close",
+"wrap": "none",
+"fill": "#034A52",
+"html": "<div style=\"font-size:18.67px;text-align:left\"><span style=\"font-size:16.00px;font-weight:700;color:#FFFFFF\">Close</span></div>",
+"states": {
+"Normal": "#034A52",
+"Hover": "#29656C",
+"Down": null,
+"Visited": null,
+"Disabled": null
+},
+"trig": [
+[
+"OnClick",
+"hideSubSlide"
+]
+],
+"show": [],
+"hide": [
+"3da8ac5d-acb6-4492-8567-349c277eb9fc"
+]
 }
 ]
 },
 {
-"g": "0103bbfd-9853-4048-b1d7-8a86aad260ba",
+"g": "445670ad-b3a7-435a-9734-87b8092d4d55",
 "name": "Objective 4",
 "els": [
 {
 "tag": "roundRect",
-"l": 260.0,
-"t": 314.0,
-"w": 210.0,
-"h": 176.0,
+"l": 330.0,
+"t": 168.0,
+"w": 520.0,
+"h": 252.0,
 "anim": null,
 "start": 0.0,
-"g": "acae0469-a6cb-4574-964b-eed7e81a670a",
-"name": "Company A",
+"g": "16c57345-a730-43d9-9c56-5fef9db62dbb",
+"name": "Objective 4 popup",
 "wrap": "none",
 "fill": "#FFFFFF",
 "line": "#FFAC88",
@@ -691,10 +791,10 @@ null
 },
 {
 "tag": "oval",
-"l": 272.0,
-"t": 328.0,
-"w": 30.0,
-"h": 30.0,
+"l": 354.0,
+"t": 192.0,
+"w": 44.0,
+"h": 44.0,
 "anim": [
 "fade",
 0.3,
@@ -710,10 +810,10 @@ null
 },
 {
 "tag": "textBox",
-"l": 272.0,
-"t": 328.0,
-"w": 30.0,
-"h": 30.0,
+"l": 354.0,
+"t": 192.0,
+"w": 44.0,
+"h": 44.0,
 "anim": [
 "fade",
 0.3,
@@ -723,41 +823,72 @@ null
 "g": "cc2d90c7-7956-42c2-8bcb-3bdc164f8081",
 "name": "Text 12",
 "wrap": "true",
-"html": "<div style=\"font-size:14.67px;text-align:center\"><span style=\"font-size:14.67px;font-weight:700;color:#02373D\">4</span></div>"
+"html": "<div style=\"font-size:21.33px;text-align:center\"><span style=\"font-size:21.33px;font-weight:700;color:#02373D\">4</span></div>"
 },
 {
 "tag": "textBox",
-"l": 270.0,
-"t": 364.0,
-"w": 190.0,
-"h": 90.0,
+"l": 354.0,
+"t": 250.0,
+"w": 472.0,
+"h": 102.0,
 "anim": [
 "fade",
 0.3,
 null
 ],
-"start": 0.2,
+"start": 0.15,
 "g": "25611dc6-6a14-4465-ab6f-900e8a876dda",
 "name": "Text 13",
 "wrap": "true",
-"html": "<div style=\"font-size:14.00px;text-align:left\"><span style=\"font-size:14.00px;color:#02373D\">Recognize the key periodic and event-driven filings (10-K, 10-Q, 8-K, 20-F, 6-K, proxies)</span></div>"
+"html": "<div style=\"font-size:21.33px;text-align:left\"><span style=\"font-size:21.33px;color:#02373D\">Recognize the key periodic and event-driven filings (10-K, 10-Q, 8-K, 20-F, 6-K, proxies)</span></div>"
+},
+{
+"tag": "btn",
+"l": 716.0,
+"t": 362.0,
+"w": 110.0,
+"h": 40.0,
+"anim": null,
+"start": 0.15,
+"g": "4c2caf30-a9f9-47a8-9e43-232d5888477c",
+"name": "Close",
+"wrap": "none",
+"fill": "#034A52",
+"html": "<div style=\"font-size:18.67px;text-align:left\"><span style=\"font-size:16.00px;font-weight:700;color:#FFFFFF\">Close</span></div>",
+"states": {
+"Normal": "#034A52",
+"Hover": "#29656C",
+"Down": null,
+"Visited": null,
+"Disabled": null
+},
+"trig": [
+[
+"OnClick",
+"hideSubSlide"
+]
+],
+"show": [],
+"hide": [
+"445670ad-b3a7-435a-9734-87b8092d4d55"
+]
 }
 ]
 },
 {
-"g": "7012100b-b95f-45d5-ac3f-2e3b433e0931",
+"g": "6f0fa7c8-1666-424c-869d-0707c5466a3f",
 "name": "Objective 5",
 "els": [
 {
 "tag": "roundRect",
-"l": 485.0,
-"t": 314.0,
-"w": 210.0,
-"h": 176.0,
+"l": 330.0,
+"t": 168.0,
+"w": 520.0,
+"h": 252.0,
 "anim": null,
 "start": 0.0,
-"g": "c73cfe07-40a6-4f6e-89cc-442781e81a2d",
-"name": "Company A",
+"g": "a716edec-b312-4aa4-a2b7-50e40d3e98a4",
+"name": "Objective 5 popup",
 "wrap": "none",
 "fill": "#FFFFFF",
 "line": "#FF7C6B",
@@ -765,10 +896,10 @@ null
 },
 {
 "tag": "oval",
-"l": 497.0,
-"t": 328.0,
-"w": 30.0,
-"h": 30.0,
+"l": 354.0,
+"t": 192.0,
+"w": 44.0,
+"h": 44.0,
 "anim": [
 "fade",
 0.3,
@@ -784,10 +915,10 @@ null
 },
 {
 "tag": "textBox",
-"l": 497.0,
-"t": 328.0,
-"w": 30.0,
-"h": 30.0,
+"l": 354.0,
+"t": 192.0,
+"w": 44.0,
+"h": 44.0,
 "anim": [
 "fade",
 0.3,
@@ -797,41 +928,72 @@ null
 "g": "819084b4-4f3c-49f1-97fa-96b143c0c0d0",
 "name": "Text 15",
 "wrap": "true",
-"html": "<div style=\"font-size:14.67px;text-align:center\"><span style=\"font-size:14.67px;font-weight:700;color:#02373D\">5</span></div>"
+"html": "<div style=\"font-size:21.33px;text-align:center\"><span style=\"font-size:21.33px;font-weight:700;color:#02373D\">5</span></div>"
 },
 {
 "tag": "textBox",
-"l": 495.0,
-"t": 364.0,
-"w": 190.0,
-"h": 90.0,
+"l": 354.0,
+"t": 250.0,
+"w": 472.0,
+"h": 70.0,
 "anim": [
 "fade",
 0.3,
 null
 ],
-"start": 0.2,
+"start": 0.15,
 "g": "0e65ac54-bfe2-4c48-af33-966a3020e650",
 "name": "Text 16",
 "wrap": "true",
-"html": "<div style=\"font-size:14.00px;text-align:left\"><span style=\"font-size:14.00px;color:#02373D\">Use earnings releases, call transcripts and ownership filings to spot changes early</span></div>"
+"html": "<div style=\"font-size:21.33px;text-align:left\"><span style=\"font-size:21.33px;color:#02373D\">Use earnings releases, call transcripts and ownership filings to spot changes early</span></div>"
+},
+{
+"tag": "btn",
+"l": 716.0,
+"t": 362.0,
+"w": 110.0,
+"h": 40.0,
+"anim": null,
+"start": 0.15,
+"g": "2cf1930b-89ee-460b-93fb-ca510477ec41",
+"name": "Close",
+"wrap": "none",
+"fill": "#034A52",
+"html": "<div style=\"font-size:18.67px;text-align:left\"><span style=\"font-size:16.00px;font-weight:700;color:#FFFFFF\">Close</span></div>",
+"states": {
+"Normal": "#034A52",
+"Hover": "#29656C",
+"Down": null,
+"Visited": null,
+"Disabled": null
+},
+"trig": [
+[
+"OnClick",
+"hideSubSlide"
+]
+],
+"show": [],
+"hide": [
+"6f0fa7c8-1666-424c-869d-0707c5466a3f"
+]
 }
 ]
 },
 {
-"g": "dcada34d-757c-4e8d-bad7-33af80489494",
+"g": "0cf1c476-be4d-4ca3-b571-a72ae7aba251",
 "name": "Objective 6",
 "els": [
 {
 "tag": "roundRect",
-"l": 710.0,
-"t": 314.0,
-"w": 210.0,
-"h": 176.0,
+"l": 330.0,
+"t": 168.0,
+"w": 520.0,
+"h": 252.0,
 "anim": null,
 "start": 0.0,
-"g": "601b4723-3757-4f00-bcb4-f2fb530e05e9",
-"name": "Company A",
+"g": "99ca1438-7ebe-4149-938f-d4ad34e77571",
+"name": "Objective 6 popup",
 "wrap": "none",
 "fill": "#FFFFFF",
 "line": "#FF6164",
@@ -839,10 +1001,10 @@ null
 },
 {
 "tag": "oval",
-"l": 722.0,
-"t": 328.0,
-"w": 30.0,
-"h": 30.0,
+"l": 354.0,
+"t": 192.0,
+"w": 44.0,
+"h": 44.0,
 "anim": [
 "fade",
 0.3,
@@ -858,10 +1020,10 @@ null
 },
 {
 "tag": "textBox",
-"l": 722.0,
-"t": 328.0,
-"w": 30.0,
-"h": 30.0,
+"l": 354.0,
+"t": 192.0,
+"w": 44.0,
+"h": 44.0,
 "anim": [
 "fade",
 0.3,
@@ -871,24 +1033,55 @@ null
 "g": "15214ac4-7a91-4630-8cc4-215673519db2",
 "name": "Text 18",
 "wrap": "true",
-"html": "<div style=\"font-size:14.67px;text-align:center\"><span style=\"font-size:14.67px;font-weight:700;color:#02373D\">6</span></div>"
+"html": "<div style=\"font-size:21.33px;text-align:center\"><span style=\"font-size:21.33px;font-weight:700;color:#02373D\">6</span></div>"
 },
 {
 "tag": "textBox",
-"l": 720.0,
-"t": 364.0,
-"w": 190.0,
-"h": 48.0,
+"l": 354.0,
+"t": 250.0,
+"w": 472.0,
+"h": 38.0,
 "anim": [
 "fade",
 0.3,
 null
 ],
-"start": 0.2,
+"start": 0.15,
 "g": "fb5ada76-1708-422c-8757-b9ead227b448",
 "name": "Text 19",
 "wrap": "true",
-"html": "<div style=\"font-size:14.00px;text-align:left\"><span style=\"font-size:14.00px;color:#02373D\">Locate any filing quickly on SEC EDGAR</span></div>"
+"html": "<div style=\"font-size:21.33px;text-align:left\"><span style=\"font-size:21.33px;color:#02373D\">Locate any filing quickly on SEC EDGAR</span></div>"
+},
+{
+"tag": "btn",
+"l": 716.0,
+"t": 362.0,
+"w": 110.0,
+"h": 40.0,
+"anim": null,
+"start": 0.15,
+"g": "6fe5efe0-1f9d-4eb7-bbc8-7484d1dc858a",
+"name": "Close",
+"wrap": "none",
+"fill": "#034A52",
+"html": "<div style=\"font-size:18.67px;text-align:left\"><span style=\"font-size:16.00px;font-weight:700;color:#FFFFFF\">Close</span></div>",
+"states": {
+"Normal": "#034A52",
+"Hover": "#29656C",
+"Down": null,
+"Visited": null,
+"Disabled": null
+},
+"trig": [
+[
+"OnClick",
+"hideSubSlide"
+]
+],
+"show": [],
+"hide": [
+"0cf1c476-be4d-4ca3-b571-a72ae7aba251"
+]
 }
 ]
 }
@@ -1288,7 +1481,7 @@ null
 "g": "54933df0-5c8a-4856-812b-12ee651d43e9",
 "name": "Text 16",
 "wrap": "true",
-"html": "<div style=\"font-size:14.00px;text-align:left\"><span style=\"font-size:14.00px;font-weight:700;color:#034A52\">+45%; equipment lives extended</span></div>"
+"html": "<div style=\"font-size:14.00px;text-align:left\"><span style=\"font-size:14.00px;font-weight:700;color:#02373D\">+45%; equipment lives extended</span></div>"
 },
 {
 "tag": "textBox",
@@ -1301,7 +1494,7 @@ null
 0.5,
 null
 ],
-"start": 8.78,
+"start": 8.0,
 "g": "349ccf82-2600-49b2-a075-b8b7b2cbc10c",
 "name": "Text 17",
 "wrap": "true",

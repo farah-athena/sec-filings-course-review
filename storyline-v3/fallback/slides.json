@@ -82,7 +82,7 @@ null
 "g": "4c1c7804-35b0-4fb4-9c3a-862a9823756d",
 "name": "Text 0",
 "wrap": "true",
-"html": "<div style=\"font-size:17.33px;text-align:left\"><span style=\"font-size:17.33px;color:#DEFCF9\">Reading financial reports with an analyst&#x27;s eye: reporting quality, US GAAP vs IFRS, and the filings that matter</span></div>"
+"html": "<div style=\"font-size:17.33px;text-align:left\"><span style=\"font-size:17.33px;color:#FFFFFF\">Reading financial reports with an analyst&#x27;s eye: reporting quality, US GAAP vs IFRS, and the filings that matter</span></div>"
 },
 {
 "tag": "textBox",
@@ -120,7 +120,7 @@ null
 "html": "<div style=\"font-size:18.67px;text-align:left\"><span style=\"font-size:18.67px;font-weight:700;color:#FFFFFF\">Start the course</span></div>",
 "states": {
 "Normal": "#FFAC88",
-"Hover": null,
+"Hover": "#FFB89A",
 "Down": null,
 "Visited": null,
 "Disabled": null
@@ -131,7 +131,8 @@ null
 "jumpToSlide"
 ]
 ],
-"show": []
+"show": [],
+"hide": []
 },
 {
 "tag": "aisound",
@@ -182,7 +183,7 @@ null
 0.5,
 null
 ],
-"start": 2.78,
+"start": 0.3,
 "g": "eca14978-e38c-46ec-b190-d6c39cecf7d1",
 "name": "Text 0",
 "wrap": "true",
@@ -199,7 +200,7 @@ null
 0.5,
 null
 ],
-"start": 4.0,
+"start": 0.8,
 "g": "89ac60ba-c01a-4620-bfe1-3f461899aa6e",
 "name": "Text 1",
 "wrap": "true",
@@ -216,7 +217,7 @@ null
 0.4,
 null
 ],
-"start": 5.38,
+"start": 1.2,
 "g": "2008bc5e-e076-4c80-ab7f-a59c6cae20a1",
 "name": "Shape 2",
 "wrap": "none",
@@ -235,7 +236,7 @@ null
 0.4,
 null
 ],
-"start": 5.38,
+"start": 1.2,
 "g": "eea25a26-9a71-4189-8abd-718d41e5e234",
 "name": "Text 3",
 "wrap": "true",
@@ -252,7 +253,7 @@ null
 0.5,
 null
 ],
-"start": 6.6,
+"start": 1.4,
 "g": "4a396569-3693-455c-b9b1-50771cff8476",
 "name": "Text 4",
 "wrap": "true",
@@ -269,7 +270,7 @@ null
 0.4,
 null
 ],
-"start": 5.53,
+"start": 1.5,
 "g": "3186dcf1-2722-48a3-9a5b-f4162f47719c",
 "name": "Shape 5",
 "wrap": "none",
@@ -288,7 +289,7 @@ null
 0.4,
 null
 ],
-"start": 5.53,
+"start": 1.5,
 "g": "71dfecc4-85dc-4bc0-8c83-fdd990275d92",
 "name": "Text 6",
 "wrap": "true",
@@ -305,7 +306,7 @@ null
 0.5,
 null
 ],
-"start": 7.2,
+"start": 1.7,
 "g": "5200b44d-e18a-4d7f-a5d5-8bc7bc86173d",
 "name": "Text 7",
 "wrap": "true",
@@ -322,7 +323,7 @@ null
 0.4,
 null
 ],
-"start": 5.68,
+"start": 1.8,
 "g": "e8381739-9503-451e-bb4e-8938cd69fa32",
 "name": "Shape 8",
 "wrap": "none",
@@ -341,7 +342,7 @@ null
 0.4,
 null
 ],
-"start": 5.68,
+"start": 1.8,
 "g": "827e6a92-0f83-4873-828d-8e7a632cc7af",
 "name": "Text 9",
 "wrap": "true",
@@ -358,7 +359,7 @@ null
 0.5,
 null
 ],
-"start": 7.8,
+"start": 2.0,
 "g": "7b956ef1-ff34-4201-bf59-6f5a413e6ecd",
 "name": "Text 10",
 "wrap": "true",
@@ -375,7 +376,7 @@ null
 0.4,
 null
 ],
-"start": 5.83,
+"start": 2.1,
 "g": "f41c0ce9-81d4-4f73-a37d-e8e05e49b893",
 "name": "Shape 11",
 "wrap": "none",
@@ -394,7 +395,7 @@ null
 0.4,
 null
 ],
-"start": 5.83,
+"start": 2.1,
 "g": "cc2d90c7-7956-42c2-8bcb-3bdc164f8081",
 "name": "Text 12",
 "wrap": "true",
@@ -411,7 +412,7 @@ null
 0.5,
 null
 ],
-"start": 8.4,
+"start": 2.3,
 "g": "25611dc6-6a14-4465-ab6f-900e8a876dda",
 "name": "Text 13",
 "wrap": "true",
@@ -428,7 +429,7 @@ null
 0.4,
 null
 ],
-"start": 5.98,
+"start": 2.4,
 "g": "dd20f0d4-cea1-402b-ad07-de4c6888dc4b",
 "name": "Shape 14",
 "wrap": "none",
@@ -447,7 +448,7 @@ null
 0.4,
 null
 ],
-"start": 5.98,
+"start": 2.4,
 "g": "819084b4-4f3c-49f1-97fa-96b143c0c0d0",
 "name": "Text 15",
 "wrap": "true",
@@ -464,7 +465,7 @@ null
 0.5,
 null
 ],
-"start": 9.0,
+"start": 2.6,
 "g": "0e65ac54-bfe2-4c48-af33-966a3020e650",
 "name": "Text 16",
 "wrap": "true",
@@ -481,7 +482,7 @@ null
 0.4,
 null
 ],
-"start": 6.13,
+"start": 2.7,
 "g": "27865c2d-5196-435b-917e-0468efc1d29f",
 "name": "Shape 17",
 "wrap": "none",
@@ -500,7 +501,7 @@ null
 0.4,
 null
 ],
-"start": 6.13,
+"start": 2.7,
 "g": "15214ac4-7a91-4630-8cc4-215673519db2",
 "name": "Text 18",
 "wrap": "true",
@@ -517,7 +518,7 @@ null
 0.5,
 null
 ],
-"start": 9.6,
+"start": 2.9,
 "g": "fb5ada76-1708-422c-8757-b9ead227b448",
 "name": "Text 19",
 "wrap": "true",
@@ -933,7 +934,7 @@ null
 "g": "54933df0-5c8a-4856-812b-12ee651d43e9",
 "name": "Text 16",
 "wrap": "true",
-"html": "<div style=\"font-size:14.00px;text-align:left\"><span style=\"font-size:14.00px;font-weight:700;color:#034A52\">+45%; equipment lives extended</span></div>"
+"html": "<div style=\"font-size:14.00px;text-align:left\"><span style=\"font-size:14.00px;font-weight:700;color:#02373D\">+45%; equipment lives extended</span></div>"
 },
 {
 "tag": "textBox",
@@ -946,7 +947,7 @@ null
 0.5,
 null
 ],
-"start": 8.78,
+"start": 8.0,
 "g": "349ccf82-2600-49b2-a075-b8b7b2cbc10c",
 "name": "Text 17",
 "wrap": "true",
