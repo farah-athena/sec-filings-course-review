@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P1 Module 1 – review preview</title>
+<link rel="stylesheet" href="player.css"></head>
+<body>
+<div id="app">
+  <aside id="side">
+    <div class="brand">P1 Module 1<br><small>Review preview (HTML5)</small></div>
+    <div id="toc"></div>
+    <div class="vars"><label><input type="checkbox" id="lvl"> Level 2 learner (variable Level2)</label></div>
+  </aside>
+  <main>
+    <div id="stagewrap"><div id="stage" aria-live="polite"></div><div id="cc"></div>
+      <div id="start"><div class="card"><h1 id="ttl"></h1><p>Storyline course preview with Aria’s narration. Turn your sound on.</p><button id="go">Start</button></div></div>
+    </div>
+    <div id="bar">
+      <span id="slt"></span>
+      <span class="sp"></span>
+      <button id="ccb" title="Closed captions" aria-pressed="false">CC</button>
+      <button id="rep" title="Replay this slide">&#8635; Replay</button>
+      <button id="nxt" title="Next">Next &#9654;</button>
+    </div>
+    <details id="notesbox"><summary>Developer notes for this slide</summary><pre id="notes"></pre></details>
+  </main>
+</div>
+<script src="course.js"></script><script src="player.js"></script>
+</body></html>
