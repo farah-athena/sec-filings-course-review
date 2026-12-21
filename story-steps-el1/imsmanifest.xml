@@ -18,6 +18,7 @@
   </organizations>
   <resources>
     <resource identifier="RES-1" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="index.html"/>
       <file href="audio/cfirst.mp3"/>
       <file href="audio/clast.mp3"/>
       <file href="audio/cnext.mp3"/>
@@ -74,6 +75,9 @@
       <file href="audio/s3d.mp3"/>
       <file href="audio/s3e.mp3"/>
       <file href="audio/s3g.mp3"/>
+      <file href="audio/s3n1.mp3"/>
+      <file href="audio/s3n2.mp3"/>
+      <file href="audio/s3n3.mp3"/>
       <file href="audio/s4a.mp3"/>
       <file href="audio/s4b.mp3"/>
       <file href="audio/s4c.mp3"/>
@@ -104,6 +108,10 @@
       <file href="audio/s7c.mp3"/>
       <file href="audio/s7d.mp3"/>
       <file href="audio/s7ok.mp3"/>
+      <file href="audio/s7s0.mp3"/>
+      <file href="audio/s7s1.mp3"/>
+      <file href="audio/s7s2.mp3"/>
+      <file href="audio/s7s3.mp3"/>
       <file href="audio/s7show.mp3"/>
       <file href="audio/s7try.mp3"/>
       <file href="audio/s7why.mp3"/>
@@ -169,7 +177,6 @@
       <file href="img/pics/teddy.webp"/>
       <file href="img/pics/wake.webp"/>
       <file href="img/pics/walk.webp"/>
-      <file href="index.html"/>
       <file href="js/bundle.js"/>
     </resource>
   </resources>
