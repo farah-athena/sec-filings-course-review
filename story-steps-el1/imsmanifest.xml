@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="certily_p1_m1_el1_story_steps" version="1.0"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="ORG-1">
+    <organization identifier="ORG-1">
+      <title>Story Steps: First, Next and Last (P1 Module 1 EL1)</title>
+      <item identifier="ITEM-1" identifierref="RES-1" isvisible="true">
+        <title>Story Steps: First, Next and Last</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="RES-1" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href="audio/cfirst.mp3"/>
+      <file href="audio/clast.mp3"/>
+      <file href="audio/cnext.mp3"/>
+      <file href="audio/h8.mp3"/>
+      <file href="audio/hadult.mp3"/>
+      <file href="audio/hex.mp3"/>
+      <file href="audio/hhint.mp3"/>
+      <file href="audio/hlisten.mp3"/>
+      <file href="audio/hsimple.mp3"/>
+      <file href="audio/hwatch.mp3"/>
+      <file href="audio/lvlg12.mp3"/>
+      <file href="audio/lvlnk.mp3"/>
+      <file href="audio/r1.mp3"/>
+      <file href="audio/r2.mp3"/>
+      <file href="audio/r3.mp3"/>
+      <file href="audio/r4.mp3"/>
+      <file href="audio/rok.mp3"/>
+      <file href="audio/rshow.mp3"/>
+      <file href="audio/rtell.mp3"/>
+      <file href="audio/rtry.mp3"/>
+      <file href="audio/rtry2.mp3"/>
+      <file href="audio/rtry3.mp3"/>
+      <file href="audio/s10a.mp3"/>
+      <file href="audio/s10b.mp3"/>
+      <file href="audio/s10c.mp3"/>
+      <file href="audio/s10d.mp3"/>
+      <file href="audio/s10e.mp3"/>
+      <file href="audio/s10ok.mp3"/>
+      <file href="audio/s10show.mp3"/>
+      <file href="audio/s10show2.mp3"/>
+      <file href="audio/s10try.mp3"/>
+      <file href="audio/s11a.mp3"/>
+      <file href="audio/s11b.mp3"/>
+      <file href="audio/s11bnk.mp3"/>
+      <file href="audio/s11c.mp3"/>
+      <file href="audio/s11d.mp3"/>
+      <file href="audio/s11e.mp3"/>
+      <file href="audio/s11ok.mp3"/>
+      <file href="audio/s11show1.mp3"/>
+      <file href="audio/s11show1nk.mp3"/>
+      <file href="audio/s11show2.mp3"/>
+      <file href="audio/s11show3.mp3"/>
+      <file href="audio/s11try.mp3"/>
+      <file href="audio/s11why.mp3"/>
+      <file href="audio/s12a.mp3"/>
+      <file href="audio/s12b.mp3"/>
+      <file href="audio/s12c.mp3"/>
+      <file href="audio/s12d.mp3"/>
+      <file href="audio/s12done.mp3"/>
+      <file href="audio/s12e.mp3"/>
+      <file href="audio/s3a.mp3"/>
+      <file href="audio/s3b.mp3"/>
+      <file href="audio/s3c.mp3"/>
+      <file href="audio/s3d.mp3"/>
+      <file href="audio/s3e.mp3"/>
+      <file href="audio/s3g.mp3"/>
+      <file href="audio/s4a.mp3"/>
+      <file href="audio/s4b.mp3"/>
+      <file href="audio/s4c.mp3"/>
+      <file href="audio/s4d.mp3"/>
+      <file href="audio/s4e.mp3"/>
+      <file href="audio/s5a.mp3"/>
+      <file href="audio/s5b.mp3"/>
+      <file href="audio/s5brk.mp3"/>
+      <file href="audio/s5c.mp3"/>
+      <file href="audio/s5d.mp3"/>
+      <file href="audio/s5ok.mp3"/>
+      <file href="audio/s5show.mp3"/>
+      <file href="audio/s5try.mp3"/>
+      <file href="audio/s5why.mp3"/>
+      <file href="audio/s6a.mp3"/>
+      <file href="audio/s6b.mp3"/>
+      <file href="audio/s6c.mp3"/>
+      <file href="audio/s6d.mp3"/>
+      <file href="audio/s6e.mp3"/>
+      <file href="audio/s6g12.mp3"/>
+      <file href="audio/s6ok.mp3"/>
+      <file href="audio/s6ok12.mp3"/>
+      <file href="audio/s6show.mp3"/>
+      <file href="audio/s6show12.mp3"/>
+      <file href="audio/s6try.mp3"/>
+      <file href="audio/s7a.mp3"/>
+      <file href="audio/s7b.mp3"/>
+      <file href="audio/s7c.mp3"/>
+      <file href="audio/s7d.mp3"/>
+      <file href="audio/s7ok.mp3"/>
+      <file href="audio/s7show.mp3"/>
+      <file href="audio/s7try.mp3"/>
+      <file href="audio/s7why.mp3"/>
+      <file href="audio/s8a.mp3"/>
+      <file href="audio/s8b.mp3"/>
+      <file href="audio/s8c.mp3"/>
+      <file href="audio/s8d.mp3"/>
+      <file href="audio/s8e.mp3"/>
+      <file href="audio/s8f.mp3"/>
+      <file href="audio/s8g.mp3"/>
+      <file href="audio/s9a.mp3"/>
+      <file href="audio/s9b.mp3"/>
+      <file href="audio/s9c.mp3"/>
+      <file href="audio/s9d.mp3"/>
+      <file href="audio/s9e.mp3"/>
+      <file href="audio/s9ok.mp3"/>
+      <file href="audio/s9show.mp3"/>
+      <file href="audio/s9try.mp3"/>
+      <file href="audio/s9why.mp3"/>
+      <file href="audio/sfx_boing.mp3"/>
+      <file href="audio/sfx_chime.mp3"/>
+      <file href="audio/sfx_page.mp3"/>
+      <file href="audio/sfx_plop.mp3"/>
+      <file href="audio/sfx_pop.mp3"/>
+      <file href="audio/sfx_star.mp3"/>
+      <file href="audio/sfx_sting.mp3"/>
+      <file href="audio/sfx_tada.mp3"/>
+      <file href="audio/sfx_tap.mp3"/>
+      <file href="audio/sfx_whoosh.mp3"/>
+      <file href="audio/sfx_wrong.mp3"/>
+      <file href="audio/sfx_yum.mp3"/>
+      <file href="audio/t1.mp3"/>
+      <file href="audio/t2.mp3"/>
+      <file href="audio/t3.mp3"/>
+      <file href="audio/t4.mp3"/>
+      <file href="audio/tcheck.mp3"/>
+      <file href="audio/w1.mp3"/>
+      <file href="audio/w2.mp3"/>
+      <file href="audio/w3.mp3"/>
+      <file href="audio/w4.mp3"/>
+      <file href="audio/w5.mp3"/>
+      <file href="audio/wback.mp3"/>
+      <file href="audio/wnext.mp3"/>
+      <file href="css/style.css"/>
+      <file href="fonts/poppins-latin-500-normal.woff2"/>
+      <file href="fonts/poppins-latin-600-normal.woff2"/>
+      <file href="fonts/poppins-latin-700-normal.woff2"/>
+      <file href="fonts/poppins-latin-800-normal.woff2"/>
+      <file href="img/frame.png"/>
+      <file href="img/pics/apple.webp"/>
+      <file href="img/pics/basket.webp"/>
+      <file href="img/pics/blanket.webp"/>
+      <file href="img/pics/bread.webp"/>
+      <file href="img/pics/cheese.webp"/>
+      <file href="img/pics/close.webp"/>
+      <file href="img/pics/dressed.webp"/>
+      <file href="img/pics/eat.webp"/>
+      <file href="img/pics/go.webp"/>
+      <file href="img/pics/pack.webp"/>
+      <file href="img/pics/park.webp"/>
+      <file href="img/pics/party.webp"/>
+      <file href="img/pics/puzzled.webp"/>
+      <file href="img/pics/teddy.webp"/>
+      <file href="img/pics/wake.webp"/>
+      <file href="img/pics/walk.webp"/>
+      <file href="index.html"/>
+      <file href="js/bundle.js"/>
+    </resource>
+  </resources>
+</manifest>

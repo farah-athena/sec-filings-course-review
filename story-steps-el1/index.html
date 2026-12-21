@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Story Steps: First, Next and Last</title>
+<meta name="claude:search" content="Sample screens of a children's e-learning module about story order: first, next and last. A 3D robot guide in a lavender park greets learners, they choose a level and tap word chips in order, with voice-over and click cues. Interactive course preview for nursery to grade 2.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="wrap">
+  <div id="stage">
+    <canvas id="gl"></canvas>
+    <img id="frame" src="img/frame.png" alt="">
+
+    <header id="top">
+      <div id="crumb">P1 • Module 1 • EL 1 | Nursery–Grade 2 | 30-minute e-learning</div>
+      <button id="askBtn" class="pill ask" aria-haspopup="true"><span class="q">?</span>Ask Neo</button>
+      <button id="ccBtn" class="pill cc" aria-pressed="false">CC</button>
+      <div id="stageTag" class="tag hide"></div>
+      <div id="timeFlag">30 Min</div>
+    </header>
+
+    <div id="screens"></div>
+
+    <div id="bubble" class="bubble"><span></span></div>
+
+    <div id="askMenu" class="menu hide" role="menu">
+      <div class="menuHead"><span class="q">?</span>Ask Neo</div>
+      <button data-h="hint">Give me a hint</button>
+      <button data-h="simple">Say it simpler</button>
+      <button data-h="ex">Show me another example</button>
+      <button data-h="adult">Ask an adult</button>
+      <button data-h="close" class="close">Close</button>
+    </div>
+
+    <div id="caption" class="hide"></div>
+
+    <footer id="foot">
+      <button id="prevBtn" class="round" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="replayBtn" class="round" aria-label="Replay screen"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v5h5"/></svg></button>
+      <button id="pauseBtn" class="round" aria-label="Pause"><svg class="ic-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><svg class="ic-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" class="fill"/></svg></button>
+    </footer>
+
+    <div id="hand" class="hide"><div class="ring"></div><svg viewBox="0 0 64 64"><path d="M26 6c3 0 5 2 5 5v17l2-1c3-1 5 1 6 3l1 1c3-1 5 1 6 3 3-1 6 1 6 4v11c0 8-6 14-14 14h-6c-5 0-9-3-11-7L11 38c-1-3 0-5 3-6 2-1 4 0 6 2l1 2V11c0-3 2-5 5-5z" fill="#fff" stroke="#3b2f73" stroke-width="3" stroke-linejoin="round"/></svg></div>
+
+    <div id="fade"></div>
+
+    <div id="gate">
+      <div class="gateCard">
+        <div class="gateTitle">Story Steps</div>
+        <button id="gateBtn" class="btn big"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>Tap to begin</button>
+        <div class="gateNote">Turn the sound on</div>
+      </div>
+    </div>
+    <div id="loading"><div class="spin"></div></div>
+  </div>
+  <div id="rotate" class="hide"><div class="phone"></div><p>Turn your phone sideways for the best view.</p><button id="rotateOk" class="btn">Continue anyway</button></div>
+</div>
+<script src="js/bundle.js"></script>
+</body>
+</html>
