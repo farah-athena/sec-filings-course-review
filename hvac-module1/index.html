@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HVAC Module 1: The Refrigeration Cycle</title>
+<meta name="claude:search" content="An interactive e-learning module on the refrigeration cycle of a ductless split air conditioner. The learner walks a 3D split system, tunes a pressure and boiling-point simulator, builds the refrigerant loop, inspects an outdoor unit in 3D or AR, spots hazards, solves a branching service call and takes a quiz. Light, bright look on a 16:9 stage that fits the player with no scrolling, realistic 3D room scenes, guide narration with captions and fade transitions, narration and captions.">
+<link rel="icon" href="assets/athena-mark.png">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">
+{"imports":{
+  "three":"./vendor/three/build/three.module.js",
+  "three/addons/":"./vendor/three/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<div class="stage" id="stage">
+  <header class="top">
+    <img class="logo" src="assets/athena-mark.png" alt="Athena LMS">
+    <div class="ttl">
+      <span class="course">HVAC Fundamentals · Module 1</span>
+      <h1 id="scr-title">Welcome</h1>
+    </div>
+    <div class="prog" aria-hidden="true"><div class="segs" id="segs"></div><span id="prog-txt">1 of 11</span></div>
+    <button type="button" class="btn ghost" id="b-menu" aria-expanded="false" aria-controls="menu">Menu</button>
+  </header>
+
+  <main class="content" id="content" tabindex="-1"><p class="cap" id="cap" hidden></p></main>
+
+  <footer class="bottom">
+    <button type="button" class="btn ghost" id="b-back">Back</button>
+    <div class="turn" id="turn"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2zm-3 18h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z"/></svg></span><p class="hint" id="hint" role="status"></p></div>
+    <div class="audio" role="group" aria-label="Narration">
+      <button type="button" class="ibtn" id="b-play" aria-label="Play narration"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+      <button type="button" class="ibtn" id="b-replay" aria-label="Replay narration from the start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg></button>
+      <input type="range" class="seek" id="seek" min="0" max="1000" value="0" aria-label="Narration position">
+      <span class="time" id="time">0:00</span>
+      <button type="button" class="ibtn txt" id="b-cc" aria-pressed="true" aria-label="Captions">CC</button>
+      <button type="button" class="ibtn" id="b-mute" aria-pressed="false" aria-label="Mute narration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="i-wave" d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    </div>
+    <button type="button" class="btn primary" id="b-next">Next <span aria-hidden="true">→</span></button>
+  </footer>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <nav class="menu" id="menu" aria-label="Module menu" hidden>
+    <div class="menu-head"><h2>Module menu</h2><button type="button" class="ibtn" id="menu-close" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" fill="none"/></svg></button></div>
+    <ol id="menu-list"></ol>
+    <p class="menu-note" id="menu-note"></p>
+  </nav>
+  <div class="dialog" id="resume" role="dialog" aria-modal="true" aria-labelledby="resume-t" hidden>
+    <div class="dialog-card">
+      <h2 id="resume-t">Pick up where you left off?</h2>
+      <p id="resume-p"></p>
+      <div class="row"><button type="button" class="btn primary" id="resume-yes">Resume</button><button type="button" class="btn ghost" id="resume-no">Start over</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sr-only" id="live" aria-live="polite"></div>
+</div>
+<noscript>This lesson needs JavaScript.</noscript>
+<script src="js/clips.js"></script>
+<script src="js/scorm.js"></script>
+<script src="js/app.js"></script>
+<script src="js/slides.js"></script>
+<script>addEventListener('DOMContentLoaded', function () { APP.boot(); });</script>
+</body>
+</html>
