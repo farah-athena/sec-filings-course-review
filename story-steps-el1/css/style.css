@@ -242,3 +242,32 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit;background:none
 .row .ar{transition:color .3s,transform .3s}
 .row .ar.lit{color:var(--cyan);transform:scale(1.35)}
 .btn.pop:not(.in){opacity:0!important;pointer-events:none}
+
+/* course start (gate) */
+#gate{place-items:center start;background:linear-gradient(90deg,rgba(240,235,255,.78) 0%,rgba(240,235,255,.45) 55%,rgba(240,235,255,0) 75%)}
+.gateCard{align-items:flex-start;margin:0 0 0 110px}
+.gateKick{background:var(--slate);color:#fff;font-weight:700;font-size:20px;padding:8px 22px;border-radius:26px;box-shadow:0 4px 0 rgba(0,0,0,.15);margin-bottom:18px}
+.gateTitle{font-size:84px;line-height:1;margin-bottom:6px}
+.gateSub{font-size:42px;font-weight:800;color:#3b2f73;text-shadow:0 2px 0 #fff;margin-bottom:26px}
+.gateInfo{display:flex;gap:12px;margin-bottom:34px}
+.gateInfo span{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.88);border:2px solid #fff;border-radius:22px;padding:8px 16px;font-weight:700;font-size:18px;color:#3b2f73;box-shadow:0 4px 12px rgba(94,78,154,.18)}
+.gateInfo svg{width:22px;height:22px;fill:none;stroke:#6d4fd8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#gateBtn{animation:gatePulse 1.6s ease-in-out infinite}
+@keyframes gatePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+/* how it works */
+.howGrid{display:grid;grid-template-columns:repeat(3,200px);gap:14px;padding:20px 22px}
+.howTile{height:100px;border-radius:22px;background:#fff;border:3px solid #e4dcfb;display:flex;align-items:center;gap:12px;padding:0 14px;font-weight:800;font-size:21px;color:#3b2f73;opacity:.28;transform:scale(.94);transition:all .45s}
+.howTile.in{opacity:1;transform:scale(1)}
+.howTile.lit{border-color:var(--cyan);box-shadow:0 0 0 5px rgba(45,212,226,.35),0 8px 18px rgba(45,212,226,.35);transform:scale(1.05)}
+.howIc{flex:0 0 54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#f1ecff;border:3px solid #d5cbf6;font-weight:800;font-size:17px;color:#3b2f73}
+.howIc svg{width:26px;height:26px;fill:none;stroke:#3b2f73;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.howIc.cy{background:var(--cyan);border-color:var(--cyanD)}
+.howIc.cy svg{fill:#13213a;stroke:none}
+.howIc.ask{background:var(--violet);border-color:#5b3fc4;color:#fff}
+.spot{animation:spotP 1s ease-in-out infinite!important;z-index:40}
+@keyframes spotP{0%,100%{box-shadow:0 0 0 4px rgba(45,212,226,.6),0 0 18px rgba(45,212,226,.7)}50%{box-shadow:0 0 0 9px rgba(45,212,226,.35),0 0 30px rgba(45,212,226,.9)}}
+/* what you'll learn */
+.goal{position:absolute;left:110px;width:640px;height:104px;display:flex;align-items:center;gap:18px;padding:0 22px 0 16px}
+.goal .num{flex:0 0 52px;height:52px;border-radius:50%;background:var(--violet);color:#fff;font-weight:800;font-size:26px;display:grid;place-items:center;box-shadow:0 4px 0 #5b3fc4}
+.goal img{width:76px;height:76px;border-radius:16px;object-fit:cover;background:#fff;border:3px solid #fff;box-shadow:0 4px 10px rgba(94,78,154,.2)}
+.goal .gt{font-weight:800;font-size:27px;color:#3b2f73;line-height:1.15}
