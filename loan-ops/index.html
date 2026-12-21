@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan Ops: Deal to Payoff</title>
+<meta name="claude:search" content="A playable preview of a short loan operations quiz game. Players answer 15 multiple choice and true or false questions across six stages of a loan deal, from origination to payoff, earning 10 points per right answer. A light teal screen with a road progress track, instant feedback with sounds, and a badge for passing scores.">
+<style>
+:root{color-scheme:light;--td:#034a52;--tdd:#02373d;--tl:#00959a;--aq:#60e1d5;--mint:#defcf9;--co:#ff6164;--txt:#1f2d2f;--gr:#5f6f71;--edge:#bfeee9;--ok:#13a36f;--gold:#ffcf5a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#e9f4f3;font-family:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--txt)}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1280px;height:720px;flex:none;background:linear-gradient(180deg,#f7fdfc 0%,#ffffff 55%,#eefaf8 100%);overflow:hidden;transform-origin:center center;box-shadow:0 10px 40px rgba(3,74,82,.15)}
+.screen{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.screen.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+button{font-family:inherit;cursor:pointer;border:none}
+.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 34px;border-radius:28px;background:var(--co);color:#fff;font-size:21px;font-weight:700;letter-spacing:.3px;box-shadow:0 6px 16px rgba(255,97,100,.35);transition:transform .15s,box-shadow .15s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(255,97,100,.45)}
+.btn:disabled{background:#e2dfdb;color:#9aa3a5;box-shadow:none;cursor:not-allowed;transform:none}
+.pulse:not(:disabled){animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,97,100,.55),0 6px 16px rgba(255,97,100,.35)}50%{box-shadow:0 0 0 14px rgba(255,97,100,0),0 6px 16px rgba(255,97,100,.35)}}
+.hand{display:inline-block;animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+.topbar{position:absolute;left:0;right:0;top:0;height:64px;background:var(--td);color:#fff;display:flex;align-items:center;padding:0 28px;gap:18px}
+.brand{font-weight:800;font-size:20px;letter-spacing:.5px}
+.brand small{display:block;font-weight:500;font-size:12px;color:var(--aq);letter-spacing:1.5px;text-transform:uppercase}
+.sep{width:2px;height:36px;background:#2a7880}
+.stagelbl{font-size:17px;font-weight:600;color:#d6f6f2}
+.spacer{flex:1}
+.pill{height:40px;border-radius:20px;padding:0 18px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;background:rgba(255,255,255,.12);color:#fff}
+.pill b{color:var(--gold)}
+.pill.bump{animation:bump .6s ease}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.25);background:var(--ok)}100%{transform:scale(1)}}
+#mute{width:40px;height:40px;border-radius:20px;background:rgba(255,255,255,.12);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center}
+/* road */
+.road{position:absolute;left:70px;right:70px;height:70px}
+.road .line{position:absolute;left:0;right:0;top:33px;height:6px;border-radius:3px;background:#d3e4e3}
+.road .fill{position:absolute;left:0;top:33px;height:6px;border-radius:3px;background:var(--tl);transition:width .8s ease}
+.road .ms{position:absolute;top:22px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#fff;border:3px solid #c9e7e4;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#9fd9d4;transition:all .4s}
+.road .ms.done{background:var(--tl);border-color:var(--tl);color:#fff}
+.road .ms.cur{border-color:var(--co);color:var(--co);transform:scale(1.15)}
+.road .ms span{position:absolute;top:32px;white-space:nowrap;font-size:12px;font-weight:600;color:var(--gr)}
+.road .tok{position:absolute;top:-2px;margin-left:-17px;font-size:26px;transition:left .8s ease}
+/* intro */
+#s-gate,#s-intro,#s-result,#s-thanks{text-align:center}
+.hero{position:absolute;left:0;right:0;top:120px}
+.kicker{font-size:15px;font-weight:700;letter-spacing:3px;color:var(--tl);text-transform:uppercase}
+h1{font-size:58px;font-weight:800;color:var(--td);margin-top:10px;line-height:1.1}
+.lead{font-size:23px;line-height:1.45;color:var(--gr);max-width:760px;margin:22px auto 0}
+.instr{font-size:18px;font-weight:600;color:var(--td);margin-bottom:16px}
+.cta{position:absolute;left:0;right:0;bottom:70px}
+.wave{position:absolute;left:0;right:0;bottom:0;height:120px;pointer-events:none}
+.facts{display:flex;gap:18px;justify-content:center;margin-top:34px}
+.fact{background:#fff;border:2px solid var(--edge);border-radius:18px;padding:14px 22px;font-size:17px;color:var(--gr);min-width:170px}
+.fact b{display:block;font-size:26px;color:var(--td)}
+/* question */
+#q-road{top:84px}
+.qcard{position:absolute;left:90px;right:90px;top:178px;bottom:110px}
+.qnum{font-size:14px;font-weight:800;letter-spacing:2px;color:var(--tl);text-transform:uppercase}
+.qtext{font-size:26px;font-weight:700;line-height:1.35;color:var(--td);margin-top:8px;min-height:70px}
+.opts{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.opt{display:flex;align-items:center;gap:16px;width:100%;min-height:58px;padding:10px 20px;background:#fff;border:2px solid #c9e7e4;border-radius:16px;text-align:left;font-size:19px;color:var(--txt);line-height:1.3;transition:border-color .2s,background .2s,transform .15s}
+.opt:hover{border-color:var(--tl);transform:translateX(4px)}
+.opt .key{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid #9fd9d4;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:var(--tl)}
+.opt.sel{border-color:var(--tl);background:var(--mint)}
+.opt.sel .key{background:var(--tl);border-color:var(--tl);color:#fff}
+.opts.tf{flex-direction:row;gap:24px;margin-top:40px}
+.opts.tf .opt{justify-content:center;min-height:110px;font-size:26px;font-weight:700}
+.qfoot{position:absolute;left:90px;right:90px;bottom:28px;display:flex;align-items:center;justify-content:space-between}
+.qfoot .instr{margin:0}
+/* feedback */
+.dim{position:absolute;inset:0;background:rgba(2,55,61,.45);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s linear .35s}
+.dim.on{opacity:1;visibility:visible;transition:opacity .35s}
+.fb{position:absolute;left:50%;top:50%;width:760px;transform:translate(-50%,-46%) scale(.96);background:#fff;border-radius:26px;padding:40px 48px 34px;text-align:center;transition:transform .35s ease;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.dim.on .fb{transform:translate(-50%,-50%) scale(1)}
+.fb .ic{width:84px;height:84px;margin:-82px auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff;border:6px solid #fff}
+.fb.ok .ic{background:var(--ok)} .fb.no .ic{background:var(--co)}
+.fb h2{font-size:38px;font-weight:800}
+.fb.ok h2{color:var(--ok)} .fb.no h2{color:var(--co)}
+.chip{display:inline-block;margin-top:10px;padding:6px 16px;border-radius:16px;font-weight:800;font-size:17px}
+.fb.ok .chip{background:#e3f7ee;color:var(--ok)} .fb.no .chip{background:#ffe8e8;color:var(--co)}
+.fb p{font-size:20px;line-height:1.5;color:var(--txt);margin-top:16px}
+.fb .instr{margin:22px 0 14px}
+.burst{position:absolute;left:50%;top:50%;pointer-events:none}
+.burst i{position:absolute;width:10px;height:10px;border-radius:2px;opacity:0}
+.go .burst i{animation:fly .9s ease-out forwards}
+@keyframes fly{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(320deg)}}
+/* result */
+.score-big{font-size:96px;font-weight:800;color:var(--td);line-height:1}
+.score-big small{font-size:40px;color:var(--gr)}
+.badge{width:170px;height:170px;margin:0 auto 18px;position:relative}
+.badge .medal{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,var(--gold) 55%,#e8a92a);border:8px solid #fff;box-shadow:0 0 0 4px var(--gold),0 10px 30px rgba(232,169,42,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#7a5200;font-weight:800;font-size:19px;line-height:1.15;animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+.badge .medal em{font-style:normal;font-size:42px}
+@keyframes pop{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.res-msg{font-size:30px;font-weight:800;margin-top:14px}
+.res-sub{font-size:20px;color:var(--gr);margin-top:8px}
+.bar{width:560px;height:16px;border-radius:8px;background:#e1eeed;margin:22px auto 0;position:relative;overflow:hidden}
+.bar .v{position:absolute;left:0;top:0;bottom:0;background:var(--tl);border-radius:8px;transition:width 1.2s ease}
+.bar .pass{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--co)}
+.barlbl{width:560px;margin:6px auto 0;position:relative;height:18px;font-size:13px;color:var(--gr)}
+.ex-note{font-size:20px;color:var(--gr);margin-top:12px;min-height:28px}
+/* Maya, the guide */
+.maya-full{position:absolute;left:44px;width:290px;height:auto;filter:drop-shadow(0 12px 26px rgba(3,74,82,.18));animation:mayaIn .8s ease both,float 5s ease-in-out .8s infinite}
+.maya-tag{position:absolute;left:44px;width:290px;text-align:center;font-size:15px;font-weight:700;color:var(--td)}
+.maya-tag span{display:inline-block;background:#fff;border:2px solid var(--edge);border-radius:16px;padding:5px 14px}
+@keyframes mayaIn{0%{opacity:0;transform:translateX(-30px)}100%{opacity:1;transform:translateX(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#s-gate .hero,#s-intro .hero,#s-result .hero,#s-thanks .hero,#s-gate .cta,#s-intro .cta,#s-result .cta,#s-thanks .cta{left:350px;right:30px}
+#i-road{left:400px;right:70px}
+.coach{display:flex;align-items:center;gap:14px}
+.coach img{width:64px;height:64px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 3px var(--aq),0 6px 14px rgba(3,74,82,.18);animation:ring 2.4s ease-in-out infinite}
+@keyframes ring{0%,100%{box-shadow:0 0 0 3px var(--aq),0 6px 14px rgba(3,74,82,.18)}50%{box-shadow:0 0 0 7px rgba(96,225,213,.45),0 6px 14px rgba(3,74,82,.18)}}
+.coach .who{font-size:13px;font-weight:800;letter-spacing:1.5px;color:var(--tl);text-transform:uppercase;margin-bottom:2px}
+.fb .maya-mini{position:absolute;left:26px;top:22px;width:58px;height:58px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 3px var(--aq)}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+
+  <!-- gate: unlocks sound in the browser -->
+  <section class="screen on" id="s-gate">
+    <img class="maya-full" src="img/maya_full.png" alt="Maya, your guide" style="top:110px"><div class="maya-tag" style="top:522px"><span>Maya, your guide</span></div>
+    <div class="hero" style="top:200px">
+      <div class="kicker">Loan Operations</div>
+      <h1>Loan Ops: Deal to Payoff</h1>
+      <p class="lead">This game has sound and voice-over. Turn your speakers on.</p>
+    </div>
+    <div class="cta"><div class="instr">Click Enter to open the game</div>
+      <button class="btn pulse" id="b-enter">Enter <span class="hand">&#10148;</span></button></div>
+    <svg class="wave" viewBox="0 0 1280 120" preserveAspectRatio="none"><path d="M0 60 Q320 10 640 60 T1280 60 V120 H0Z" fill="#d3f2ee"/><path d="M0 85 Q320 45 640 85 T1280 85 V120 H0Z" fill="#c5ede8"/></svg>
+  </section>
+
+  <section class="screen" id="s-intro">
+    <img class="maya-full" src="img/maya_full.png" alt="Maya, your guide" style="top:84px"><div class="maya-tag" style="top:496px"><span>Maya, your guide</span></div>
+    <div class="topbar"><div class="brand">Loan Ops<small>Deal to Payoff</small></div><div class="spacer"></div><button id="mute" title="Sound on or off">&#128266;</button></div>
+    <div class="hero" style="top:104px">
+      <div class="kicker">Assessment game</div>
+      <h1>Loan Ops: Deal to Payoff</h1>
+      <p class="lead">Move a loan deal from origination to payoff. Score 120 of 150 points to earn the Loan Ops Pro badge.</p>
+      <div class="facts"><div class="fact"><b>6</b>stages</div><div class="fact"><b>15</b>questions</div><div class="fact"><b>+10</b>per right answer</div></div>
+    </div>
+    <div class="road" id="i-road" style="top:450px"></div>
+    <div class="cta" style="bottom:50px"><div class="instr">Click Start the game when you are ready</div>
+      <button class="btn pulse" id="b-start">Start the game <span class="hand">&#10148;</span></button></div>
+  </section>
+
+  <section class="screen" id="s-q">
+    <div class="topbar"><div class="brand">Loan Ops<small>Deal to Payoff</small></div><div class="sep"></div><div class="stagelbl" id="q-stage"></div><div class="spacer"></div>
+      <div class="pill" id="q-score">Score <b id="q-pts">0</b> / 150</div><button id="mute2" title="Sound on or off">&#128266;</button></div>
+    <div class="road" id="q-road"></div>
+    <div class="qcard">
+      <div class="qnum" id="q-num"></div>
+      <div class="qtext" id="q-text"></div>
+      <div class="opts" id="q-opts"></div>
+    </div>
+    <div class="qfoot"><div class="coach"><img src="img/maya_disc.png" alt="Maya"><div><div class="who">Maya</div><div class="instr" id="q-instr">Pick one answer, then click Submit.</div></div></div>
+      <button class="btn pulse" id="b-submit" disabled>Submit</button></div>
+    <div class="dim" id="fb-dim"><div class="fb" id="fb">
+      <img class="maya-mini" src="img/maya_disc.png" alt="Maya"><div class="ic" id="fb-ic"></div><h2 id="fb-h"></h2><div class="chip" id="fb-chip"></div>
+      <p id="fb-p"></p>
+      <div class="instr">Click Continue to keep playing.</div>
+      <button class="btn pulse" id="b-cont">Continue <span class="hand">&#10148;</span></button>
+      <div class="burst" id="burst"></div>
+    </div></div>
+  </section>
+
+  <section class="screen" id="s-result">
+    <div class="topbar"><div class="brand">Loan Ops<small>Deal to Payoff</small></div><div class="spacer"></div></div>
+    <img class="maya-full" src="img/maya_full.png" alt="Maya, your guide" style="top:150px"><div class="maya-tag" style="top:562px"><span>Maya, your guide</span></div>
+    <div class="hero" style="top:96px">
+      <div class="kicker">Your Result</div>
+      <div id="r-pass" hidden>
+        <div class="badge"><div class="medal"><em>&#9733;</em>Loan Ops<br>Pro</div></div>
+      </div>
+      <div class="score-big" id="r-score">0<small> / 150</small></div>
+      <div class="bar"><div class="v" id="r-bar"></div><div class="pass" style="left:80%"></div></div>
+      <div class="barlbl"><span style="position:absolute;left:80%;transform:translateX(-50%)">Pass 120</span></div>
+      <div class="res-msg" id="r-msg"></div>
+      <div class="res-sub" id="r-sub"></div>
+    </div>
+    <div class="cta" style="bottom:48px"><div class="instr" id="r-instr"></div>
+      <button class="btn pulse" id="b-rnext"></button></div>
+  </section>
+
+  <section class="screen" id="s-thanks">
+    <img class="maya-full" src="img/maya_full.png" alt="Maya, your guide" style="top:110px"><div class="maya-tag" style="top:522px"><span>Maya, your guide</span></div>
+    <div class="hero" style="top:210px">
+      <div class="kicker">Loan Ops: Deal to Payoff</div>
+      <h1>Thank you</h1>
+      <p class="lead" id="t-line">Click on the exit button to exit the module.</p>
+      <p class="ex-note" id="t-note"></p>
+    </div>
+    <div class="cta"><button class="btn pulse" id="b-exit">Exit</button></div>
+    <svg class="wave" viewBox="0 0 1280 120" preserveAspectRatio="none"><path d="M0 60 Q320 10 640 60 T1280 60 V120 H0Z" fill="#d3f2ee"/><path d="M0 85 Q320 45 640 85 T1280 85 V120 H0Z" fill="#c5ede8"/></svg>
+  </section>
+
+</div></div>
+<script>
+/*LOGIC-START*/
+var DATA = {"stages": {"1": "Deal origination", "2": "Due diligence & KYC/AML", "3": "Documentation", "4": "Closing & funding", "5": "In-life servicing", "6": "Payoff & closure"}, "game": [{"pos": 1, "stage": 1, "question": "What is the correct sequence of phases in the loan lifecycle?", "options": ["Origination > Closing & funding > Due diligence > Payoff & closure", "Origination > Due diligence & KYC/AML > Documentation > Closing & funding > Servicing > Payoff", "Due diligence > Origination > In-life servicing > Closing & funding > Payoff & closure", "Documentation > Origination > Closing & funding > In-life servicing > Due diligence"], "correct": 1, "why": "A deal is originated, checked (due diligence and KYC/AML), documented, closed and funded, serviced, then paid off."}, {"pos": 2, "stage": 1, "question": "Which of the following teams is NOT typically involved in the loan lifecycle?", "options": ["Relationship Management Team", "Credit Team", "Marketing and Advertising Team", "Legal Counsel"], "correct": 2, "why": "Marketing is not part of the loan lifecycle. Relationship, credit, legal and loan operations teams all are."}, {"pos": 3, "stage": 1, "question": "Which team is primarily responsible for assessing borrower creditworthiness and setting risk parameters during the loan process?", "options": ["Relationship Management Team", "Legal Counsel", "Loan Agency Team", "Credit Team"], "correct": 3, "why": "The Credit Team assesses borrower creditworthiness and sets the risk parameters for the loan."}, {"pos": 4, "stage": 1, "question": "Which stakeholder is primarily responsible for maintaining client relationships and coordinating with internal teams during the loan process?", "options": ["Credit Team", "Legal Counsel", "Relationship Manager", "Loan Operations Team"], "correct": 2, "why": "The Relationship Manager owns the client relationship and coordinates the internal teams."}, {"pos": 5, "stage": 2, "question": "What is the primary purpose of KYC in the loan lifecycle?", "options": ["To determine the interest rate of a loan", "To verify client identity and legitimacy before establishing a financial relationship", "To calculate monthly loan repayments", "To negotiate loan agreements"], "correct": 1, "why": "KYC (Know Your Customer) confirms who the client is, and that they are legitimate, before the relationship starts."}, {"pos": 6, "stage": 2, "question": "Which of the following statements about KYC and AML is INCORRECT?", "options": ["KYC helps verify the identity and legitimacy of clients.", "AML regulations aim to prevent money laundering and other illicit financial activities.", "KYC/AML checks can be skipped if the borrower has a strong credit history.", "KYC/AML compliance helps financial institutions identify potential risks."], "correct": 2, "why": "KYC/AML checks are always required. A strong credit history never replaces them."}, {"pos": 7, "stage": 2, "question": "Which of the following scenarios would typically NOT require Enhanced Due Diligence (EDD)?", "options": ["A client from a high-risk country", "A client with a complex ownership structure", "A listed company with transparent ownership and no high-risk indicators", "A client identified as a Politically Exposed Person (PEP)"], "correct": 2, "why": "EDD is for higher risk: high-risk countries, complex ownership or PEPs. A transparent listed company has none of these."}, {"pos": 8, "stage": 3, "question": "Which of the following is NOT a primary responsibility of Legal Counsel in the loan process?", "options": ["Drafting loan documentation", "Reviewing legal agreements", "Assessing borrower creditworthiness", "Ensuring legal compliance"], "correct": 2, "why": "Assessing creditworthiness is the Credit Team's job. Legal Counsel drafts, reviews and keeps the deal compliant."}, {"pos": 9, "stage": 3, "question": "Which of the following must be completed before funds can be released or a loan deal can progress?", "options": ["Only the initial collection of client information", "Document collection, risk assessment, and compliance sign-off", "Approval from the Loan Operations team without KYC verification", "Completion of loan repayment documentation"], "correct": 1, "why": "Funds are released only after documents are collected, risk is assessed and compliance has signed off."}, {"pos": 10, "stage": 4, "question": "Which stakeholder is responsible for facilitating communication among lenders and managing agency functions?", "options": ["Loan Operations Team", "Loan Agency Team", "Credit Team", "Relationship Manager"], "correct": 1, "why": "The Loan Agency Team manages agency functions and keeps communication flowing between the lenders."}, {"pos": 11, "stage": 4, "question": "Which of the following is NOT a core responsibility of Loan Operations?", "options": ["Managing KYC/AML onboarding and documentation", "Coordinating deal closings and loan payoffs", "Evaluating borrower creditworthiness and approving loans", "Monitoring ongoing loan servicing obligations"], "correct": 2, "why": "Evaluating creditworthiness and approving loans belongs to the Credit Team, not Loan Operations."}, {"pos": 12, "stage": 5, "question": "Differences between system-calculated fees and interest payments and the amounts specified in legal agreements can result in underpayments or overpayments.", "options": null, "correct": 0, "why": "If the system's fee or interest figures differ from the legal agreement, borrowers can be underbilled or overbilled."}, {"pos": 13, "stage": 5, "question": "What are Covenants in loan operations?", "options": ["Requirements only before loan closing", "Ongoing obligations that borrowers must follow", "Documents required for opening a bank account", "One-time loan approval checks"], "correct": 1, "why": "Covenants are ongoing obligations the borrower must keep for the life of the loan."}, {"pos": 14, "stage": 6, "question": "Which activity falls outside the core responsibilities of Loan Operations?", "options": ["Managing KYC/AML onboarding", "Coordinating deal closings", "Conducting credit analysis and making commercial decisions", "Maintaining the document register"], "correct": 2, "why": "Credit analysis and commercial decisions sit with the Credit Team. Loan Operations runs the process."}, {"pos": 15, "stage": 6, "question": "Maintaining an audit trail is optional as long as all loan payments have been processed successfully.", "options": null, "correct": 1, "why": "An audit trail is always required. It proves what happened, even when every payment went through."}], "pass": 120};
+var LETTERS = ["A","B","C","D"];
+function newGame(){ return {i:0, score:0, pick:null, answered:false, results:[]}; }
+function isTF(q){ return !q.options; }
+function optionsOf(q){ return q.options || ["True","False"]; }
+function answerLabel(q){ return isTF(q) ? optionsOf(q)[q.correct] : LETTERS[q.correct]; }
+function feedbackFor(q, pick){
+  var ok = pick === q.correct;
+  if (ok) return {ok:true, head:"Yes!", chip:"+10 points!", text:q.why};
+  var ans = isTF(q) ? "The answer is " + answerLabel(q) + "." : "The answer is " + answerLabel(q) + ": " + q.options[q.correct] + ".";
+  return {ok:false, head:"No!", chip:"0 points", text:ans + " " + q.why};
+}
+function submit(g, pick){
+  if (g.answered || pick === null) return null;
+  var q = DATA.game[g.i]; var ok = pick === q.correct;
+  g.answered = true; if (ok) g.score += 10; g.results.push(ok);
+  return feedbackFor(q, pick);
+}
+function next(g){ g.i++; g.pick = null; g.answered = false; return g.i >= DATA.game.length ? "result" : "q"; }
+function passed(g){ return g.score >= DATA.pass; }
+/*LOGIC-END*/
+
+var $ = function(id){ return document.getElementById(id); };
+var G = newGame();
+var muted = false;
+var A = {}; ["correct","wrong","intro","pass","fail","thanks"].forEach(function(k){ A[k] = new Audio("audio/" + k + ".mp3"); });
+for (var qi = 1; qi <= 15; qi++) { A["q" + qi] = new Audio("audio/q" + (qi < 10 ? "0" : "") + qi + ".mp3"); }
+var cur = null;
+var VO = {};
+function stopVO(){ if (cur) { try { cur.pause(); cur.currentTime = 0; } catch(e){} cur = null; } }
+function play(k){ stopVO(); if (muted || !A[k]) return; try { A[k].currentTime = 0; var p = A[k].play(); if (p && p.catch) p.catch(function(){}); cur = A[k]; } catch(e){} }
+function setMute(m){ muted = m; if (m) stopVO(); $("mute").innerHTML = $("mute2").innerHTML = m ? "&#128263;" : "&#128266;"; }
+$("mute").onclick = $("mute2").onclick = function(){ setMute(!muted); };
+
+function show(id){ Array.prototype.forEach.call(document.querySelectorAll(".screen"), function(s){ s.classList.toggle("on", s.id === id); }); }
+function fit(){ var s = Math.min(window.innerWidth/1280, window.innerHeight/720); $("stage").style.transform = "scale(" + s + ")"; }
+window.addEventListener("resize", fit); fit();
+
+function drawRoad(el, stageNow, doneStages){
+  var n = 6, h = "", i;
+  h += '<div class="line"></div><div class="fill" style="width:' + (Math.max(0, stageNow-1)/(n-1)*100) + '%"></div>';
+  for (i = 1; i <= n; i++) {
+    var cls = i < stageNow ? "done" : (i === stageNow ? "cur" : "");
+    h += '<div class="ms ' + cls + '" style="left:' + ((i-1)/(n-1)*100) + '%">' + i + '<span>' + DATA.stages[i] + '</span></div>';
+  }
+  if (stageNow >= 1) h += '<div class="tok" style="left:' + ((stageNow-1)/(n-1)*100) + '%">&#128666;</div>';
+  el.innerHTML = h;
+}
+
+function renderQ(){
+  var q = DATA.game[G.i];
+  $("q-stage").textContent = "Stage " + q.stage + " · " + DATA.stages[q.stage];
+  $("q-num").textContent = "Question " + (G.i+1) + " of 15";
+  $("q-text").textContent = q.question;
+  $("q-pts").textContent = G.score;
+  drawRoad($("q-road"), q.stage, 0);
+  var box = $("q-opts"); box.innerHTML = ""; box.className = "opts" + (isTF(q) ? " tf" : "");
+  optionsOf(q).forEach(function(t, k){
+    var b = document.createElement("button"); b.className = "opt"; b.setAttribute("data-k", k);
+    b.innerHTML = (isTF(q) ? "" : '<span class="key">' + LETTERS[k] + '</span>') + '<span></span>';
+    b.lastChild.textContent = t;
+    b.onclick = function(){ if (G.answered) return; G.pick = k; Array.prototype.forEach.call(box.children, function(c){ c.classList.toggle("sel", c === b); }); $("b-submit").disabled = false; $("q-instr").textContent = "Click Submit to lock in your answer."; };
+    box.appendChild(b);
+  });
+  $("b-submit").disabled = true; $("q-instr").textContent = "Pick one answer, then click Submit.";
+  $("fb-dim").classList.remove("on");
+  play("q" + (G.i + 1));
+}
+function burst(color){
+  var b = $("burst"), h = "", k; for (k = 0; k < 18; k++){ var a = k/18*6.283, r = 140 + (k%3)*40; h += '<i style="background:' + (k%2 ? color : "#ffcf5a") + ';--x:' + Math.round(Math.cos(a)*r) + 'px;--y:' + Math.round(Math.sin(a)*r) + 'px"></i>'; }
+  b.innerHTML = h; $("fb").classList.remove("go"); void $("fb").offsetWidth; $("fb").classList.add("go");
+}
+$("b-submit").onclick = function(){
+  var f = submit(G, G.pick); if (!f) return;
+  $("fb").className = "fb " + (f.ok ? "ok" : "no");
+  $("fb-ic").innerHTML = f.ok ? "&#10003;" : "&#10005;";
+  $("fb-h").textContent = f.head; $("fb-chip").textContent = f.chip; $("fb-p").textContent = f.text;
+  $("q-pts").textContent = G.score;
+  if (f.ok) { var p = $("q-score"); p.classList.remove("bump"); void p.offsetWidth; p.classList.add("bump"); burst("#13a36f"); } else { $("burst").innerHTML = ""; }
+  play(f.ok ? "correct" : "wrong");
+  $("fb-dim").classList.add("on");
+};
+$("b-cont").onclick = function(){
+  if (next(G) === "result") { showResult(); }
+  else { show("s-q"); $("fb-dim").classList.remove("on"); setTimeout(renderQ, 200); }
+};
+function showResult(){
+  var ok = passed(G);
+  $("r-pass").hidden = !ok;
+  $("r-score").innerHTML = G.score + "<small> / 150</small>";
+  $("r-bar").style.width = "0%"; setTimeout(function(){ $("r-bar").style.width = (G.score/150*100) + "%"; }, 300);
+  $("r-msg").textContent = ok ? "Badge earned: Loan Ops Pro!" : "Oops! Try again!";
+  $("r-msg").style.color = ok ? "#13a36f" : "#ff6164";
+  $("r-sub").textContent = ok ? "You moved the deal all the way to payoff." : "Score 120 or more to earn the Loan Ops Pro badge.";
+  $("r-instr").textContent = ok ? "Click Next to finish" : "Click Try again to play again";
+  $("b-rnext").textContent = ok ? "Next" : "Try again";
+  show("s-result"); play(ok ? "pass" : "fail");
+}
+$("b-rnext").onclick = function(){
+  if (passed(G)) { show("s-thanks"); $("t-note").textContent = ""; play("thanks"); }
+  else { G = newGame(); show("s-intro"); drawRoad($("i-road"), 0, 0); play("intro"); }
+};
+$("b-enter").onclick = function(){ show("s-intro"); drawRoad($("i-road"), 0, 0); play("intro"); };
+$("b-start").onclick = function(){ stopVO(); G = newGame(); renderQ(); show("s-q"); };
+$("b-exit").onclick = function(){ stopVO(); $("t-note").textContent = "You can close this window now. In the LMS, Exit closes the module."; };
+</script>
+</body>
+</html>
