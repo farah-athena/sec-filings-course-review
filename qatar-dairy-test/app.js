@@ -24,7 +24,7 @@ async function alive(r){if(!AC||MUTE||AC.state==='running')return;for(let i=0;i<
  if(!AC||AC.state!=='running'){try{AC&&AC.close()}catch(e){}AC=null;MUTE=true}}
 function askSound(r){return new Promise((ok,no)=>{const u=$('un');u.textContent='Press to hear';u.className='on';const iv=setInterval(()=>{if(r!==run){clearInterval(iv);u.className='';no(STOP)}},100);u.onclick=()=>{clearInterval(iv);u.className='';openSound();setTimeout(ok,120)}})}
 // files: a voice that does not come is asked for again, four times in all
-function need(k){if(VO[k])return Promise.resolve();if(!FILE[k])FILE[k]=new Promise((ok,no)=>{let n=0;const go1=()=>{const e=document.createElement('script');let end=false;const bad=()=>{if(end)return;end=true;clearTimeout(t);e.remove();if(VO[k])return ok();++n<4?setTimeout(go1,500*n):(FILE[k]=null,no(Error('voice '+k)))},t=setTimeout(bad,5000);e.onload=()=>{VO[k]?(end=true,clearTimeout(t),ok()):bad()};e.onerror=bad;e.fetchPriority='high';e.src='v/'+k+'.js'+(n?'?r='+n:'');document.head.appendChild(e)};go1()});return FILE[k]}
+const FT={};function need(k){if(VO[k])return Promise.resolve();if(!FILE[k]){FT[k]=Date.now();FILE[k]=new Promise((ok,no)=>{let n=0;const go1=()=>{const e=document.createElement('script');let end=false;const bad=()=>{if(end)return;end=true;clearTimeout(t);e.remove();if(VO[k])return ok();++n<4?setTimeout(go1,500*n):(FILE[k]=null,no(Error('voice '+k)))},t=setTimeout(bad,5000);e.onload=()=>{VO[k]?(end=true,clearTimeout(t),ok()):bad()};e.onerror=bad;e.fetchPriority='high';e.src='v/'+k+'.js'+(n?'?r='+n:'');document.head.appendChild(e)};go1()})}return FILE[k]}
 const PICS={},KEEP={};function getPic(n){return PICS[n]||(PICS[n]=new Promise(ok=>{const m=KEEP[n]=new Image(),t=setTimeout(ok,20000);m.onload=()=>{clearTimeout(t);ok()};m.onerror=()=>{clearTimeout(t);PICS[n]=null;ok()};m.src='img/'+n+'.webp'}))}
 // a picture that did not come is asked for again, three times
 document.addEventListener('error',e=>{const m=e.target;if(m.tagName!=='IMG')return;const n=+(m.dataset.n||0);if(n<3){m.dataset.n=n+1;setTimeout(()=>{m.src=m.getAttribute('src')},900*(n+1))}},true);
@@ -41,7 +41,7 @@ function cap(k,todo,pt){const w=LN[k][0],P=parts(LN[k][1]),t=P[pt==null?P.length
 function nocap(){$('cap').className=''}
 // one voice at a time: the next line starts only when this one has ended
 async function say(k,todo){const r=run;if(now){off(now);now=null}let b=null;
- if(!MUTE&&!VO[k]){const l=setTimeout(()=>{if(r===run){$('ld0').className='on'}},900);try{await within(need(k),LOST>1?1500:7000);LOST=0}catch(e){LOST++}clearTimeout(l);if(r===run)$('ld0').className='';ck(r)}
+ if(!MUTE&&!VO[k]){const l=setTimeout(()=>{if(r===run){$('ld0').className='on'}},900);try{await within(need(k),LOST>1?1500:Math.max(1500,7000-Date.now()+(FT[k]||Date.now())));LOST=0}catch(e){LOST++}clearTimeout(l);if(r===run)$('ld0').className='';ck(r)}
  if(AC&&!MUTE&&VO[k])try{b=await within(buf(k),5000)}catch(e){b=null;delete BUF[k]}ck(r);while(paused){await tick(60);ck(r)}await alive(r);ck(r);if(MUTE)b=null;cap(k,todo,0);const P=parts(LN[k][1]),TT=LN[k][1].length;let pt=0,ends=P.map((x,i)=>P.slice(0,i+1).join(' ').length/TT);(window.__say||(()=>{}))(k);
  let end=false;const len=(b?b.duration:LN[k][2])*1000;
  if(b){const s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.onended=()=>{end=true};s.start();now=s}
