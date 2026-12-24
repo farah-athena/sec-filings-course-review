@@ -1,7 +1,0 @@
-<!DOCTYPE html><meta charset="utf-8"><title>test</title><pre id="o">running</pre><iframe id="f" style="width:360px;height:640px;border:1px solid"></iframe>
-<script>
-const f=document.getElementById('f'),o=document.getElementById('o'),t0=performance.now(),T=()=>Math.round(performance.now()-t0);let l='';const say=s=>{l+=T()+' ms: '+s+'\n';o.textContent=l};
-f.src='index.html?x='+Date.now();let c=0,done=0;const iv=setInterval(()=>{let d;try{d=f.contentDocument}catch(e){return}const g=d&&d.getElementById('go');if(!g)return;const ready=!!g.onclick;
- if(!c){c=1;say('start button is on the page, works: '+ready+', text: '+g.textContent);g.click();say('pressed')}
- if(ready&&!done){done=1;say('button works only from now');setTimeout(()=>{say('5 s later the start picture is '+(d.getElementById('ov').className||'still there')+', part running: '+!!d.querySelector('.scr'));clearInterval(iv);say('DONE');const r=f.contentWindow.performance.getEntriesByType('resource').filter(e=>/js/.test(e.name)).map(e=>e.name.split('/').pop()+' '+Math.round(e.responseEnd)+'ms '+Math.round(e.transferSize/1024)+'KB');say(r.join(' | '))},5000)}},4);
-</script>

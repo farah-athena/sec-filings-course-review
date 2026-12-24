@@ -1,6 +1,6 @@
-@font-face{font-family:P;src:url(img/p5.woff2);font-weight:500}@font-face{font-family:P;src:url(img/p6.woff2);font-weight:600}@font-face{font-family:P;src:url(img/p7.woff2);font-weight:700}
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#FFF7ED;font-family:P,Poppins,sans-serif;color:#14141c}
-#st{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:#FFF7ED;user-select:none}
+@font-face{font-family:P;src:url(img/p5.woff2);font-display:swap;font-weight:500}@font-face{font-family:P;src:url(img/p6.woff2);font-display:swap;font-weight:600}@font-face{font-family:P;src:url(img/p7.woff2);font-display:swap;font-weight:700}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:#FFF7ED;font-family:P,Poppins,sans-serif;color:#14141c}
+#st{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:#FFF7ED;user-select:none;-webkit-user-select:none;touch-action:pinch-zoom}
 button{font-family:inherit;border:0;padding:0;background:none;color:inherit;cursor:pointer}button:disabled{cursor:default}
 button:focus-visible{outline:6px solid #14141c;outline-offset:4px}
 #film{position:absolute;left:0;top:0;width:1600px;height:810px;overflow:hidden;background:#FFF7ED}
@@ -98,4 +98,11 @@ button:focus-visible{outline:6px solid #14141c;outline-offset:4px}
 #plx{top:28px}.mn{position:absolute;width:730px;height:104px;border-radius:22px;background:#fff!important;text-align:left;box-shadow:0 4px 14px rgba(20,20,28,.08)}.mn b{position:absolute;left:0;top:0;width:140px;height:104px;border-radius:22px 0 0 22px;background:#14141c;color:#fff;font-size:28px;line-height:104px;text-align:center}.mn.nw b{background:#D4480C}.mn span{position:absolute;left:166px;top:12px;font-weight:700;font-size:31px;line-height:42px}.mn em{position:absolute;left:166px;top:54px;font-style:normal;font-weight:500;font-size:25px;line-height:36px;color:#5b554d}.mn.lk{opacity:.5}
 @media (prefers-reduced-motion:reduce){.mist,.cf i{animation:none}.cf{display:none}}
 .scr,.sh{isolation:isolate}
-@media (orientation:portrait) and (max-width:700px){body::after{content:"Turn your phone to see it bigger";position:fixed;left:0;right:0;top:9vh;text-align:center;font:600 20px/28px Poppins,sans-serif;color:#14141c;pointer-events:none}}
+/* start on a phone held upright, and the card that asks to turn it */
+#go,#ug{background:#8a4a2c}#go.rd,#ug.rd{background:#D4480C}
+#cn{position:absolute;left:560px;top:310px;width:480px;height:180px;border-radius:44px;background:#D4480C;color:#fff;font-weight:700;font-size:44px;line-height:180px;text-align:center;z-index:29;display:none;box-shadow:0 0 0 14px rgba(255,255,255,.9),0 0 0 2000px rgba(20,20,28,.45)}#cn.on{display:block}
+#uv,#tn{position:fixed;left:0;top:0;width:100%;height:100%;background:#FFF7ED;text-align:center;display:none;z-index:50}
+@media (orientation:portrait) and (pointer:coarse){#uv{display:block}}.up #uv{display:block}#uv.gone{display:none}#tn.on{display:block}
+#uv .uvl{position:absolute;left:50%;top:5%;height:46px;transform:translateX(-50%)}#uv .uvp{position:absolute;left:0;top:16%;width:100%;height:44%;object-fit:cover;object-position:42% 50%}
+#ug{position:absolute;left:10%;top:68%;width:80%;height:88px;border-radius:26px;color:#fff;font-weight:700;font-size:28px}
+#tn b{position:absolute;left:0;width:100%;top:62%;font-weight:700;font-size:32px;line-height:44px}#tn i{position:absolute;left:50%;top:40%;width:90px;height:164px;margin:-82px 0 0 -45px;border:9px solid #14141c;border-radius:20px;background:#fff;animation:tn 2.1s ease-in-out infinite}#tn i::after{content:"";position:absolute;left:26px;bottom:7px;width:20px;height:5px;border-radius:3px;background:#D4480C}@keyframes tn{0%,20%{transform:none}60%,100%{transform:rotate(-90deg)}}

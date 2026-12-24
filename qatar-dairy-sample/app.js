@@ -5,37 +5,50 @@ const el=(h,p)=>{const d=document.createElement('div');d.innerHTML=h.trim();cons
 const ck=r=>{if(r!==run)throw STOP};
 const tick=ms=>new Promise(r=>setTimeout(r,ms/FAST));
 async function wait(ms){const r=run;let left=ms;while(left>0){const s=Math.min(60,left),t=Date.now();await tick(s);ck(r);if(!paused)left-=Math.max(s,Math.min(250,(Date.now()-t)*FAST))}}
-/* SOUND. All voices are inside the module (v/*.js) and play through one sound channel, which is opened by the
-   tap on "Press to start". So a later line can never be blocked because nobody tapped. */
-let AC=null,HA=null;const BUF={},loops=new Set;
+/* SOUND. Every voice is its own small file (v/<name>.js) and plays through one sound channel, which is opened by the
+   press on "Press to start". Nothing here may stop the story: if a voice or the sound of the phone fails, the words
+   stay on the screen for as long as the voice would take, and the story goes on. */
+let AC=null,HA=null,MUTE=false;const BUF={},loops=new Set,FILE={};let LOST=0;
 const raw=k=>{const b=atob(VO[k]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
+const within=(p,ms)=>new Promise((ok,no)=>{const t=setTimeout(()=>no(Error('slow')),ms);p.then(v=>{clearTimeout(t);ok(v)},e=>{clearTimeout(t);no(e)})});
 function openSound(){try{navigator.audioSession&&(navigator.audioSession.type='playback')}catch(e){}
- try{const C=window.AudioContext||window.webkitAudioContext;if(C&&!AC)AC=new C();if(AC){AC.resume&&AC.resume();const s=AC.createBufferSource();s.buffer=AC.createBuffer(1,1,22050);s.connect(AC.destination);s.start(0)}}catch(e){AC=null}
- if(!AC){HA=HA||new Audio();HA.src='data:audio/mpeg;base64,'+VO.fx_pop;const p=HA.play();p&&p.catch&&p.catch(()=>{})}}
+ try{const C=window.AudioContext||window.webkitAudioContext;if(AC&&AC.state==='closed')AC=null;if(C&&!AC)AC=new C();if(AC){const p=AC.resume&&AC.resume();p&&p.catch&&p.catch(()=>{});const s=AC.createBufferSource();s.buffer=AC.createBuffer(1,1,22050);s.connect(AC.destination);s.start(0)}}catch(e){AC=null}
+ if(!AC&&VO.fx_pop){HA=HA||new Audio();HA.src='data:audio/mpeg;base64,'+VO.fx_pop;const p=HA.play();p&&p.catch&&p.catch(()=>{})}}
 function buf(k){if(!BUF[k])BUF[k]=new Promise((ok,no)=>{try{const p=AC.decodeAudioData(raw(k),ok,no);p&&p.catch&&p.catch(()=>{})}catch(e){no(e)}});return BUF[k]}
-function fx(k,v){if(!AC||paused||!VO['fx_'+k])return;buf('fx_'+k).then(b=>{const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=v||.5;s.buffer=b;s.connect(g);g.connect(AC.destination);s.onended=()=>loops.delete(s);loops.add(s);s.start()}).catch(()=>{})}
+function fx(k,v){if(!AC||paused||MUTE||!VO['fx_'+k])return;buf('fx_'+k).then(b=>{const s=AC.createBufferSource(),g=AC.createGain();g.gain.value=v||.5;s.buffer=b;s.connect(g);g.connect(AC.destination);s.onended=()=>loops.delete(s);loops.add(s);s.start()}).catch(()=>{})}
 const off=s=>{try{s.onended=null;s.stop?s.stop():s.pause()}catch(e){}};
 function hush(){if(now){off(now);now=null}loops.forEach(off);loops.clear()}
-// the sound must be running before a line starts. If the phone has stopped it, ask for one press; never skip the line
-async function alive(r){if(!AC||AC.state==='running')return;for(let i=0;i<14&&AC.state!=='running';i++){try{AC.resume()}catch(e){}await tick(60);ck(r);while(paused){await tick(80);ck(r)}}
- if(AC.state!=='running')await askSound(r)}
-function askSound(r){return new Promise((ok,no)=>{const u=$('un');u.className='on';const iv=setInterval(()=>{if(r!==run){clearInterval(iv);u.className='';no(STOP)}},100);u.onclick=()=>{clearInterval(iv);u.className='';openSound();setTimeout(ok,120)}})}
-const LOADED={};
-function load(i){if(!LOADED[i])LOADED[i]=new Promise((ok,no)=>{let n=0;const go1=()=>{const e=document.createElement('script');e.src='v/v'+i+'.js';e.onload=ok;e.onerror=()=>{e.remove();++n<4?setTimeout(go1,700*n):(LOADED[i]=null,no(Error('voice file '+i)))};document.head.appendChild(e)};window.__load?window.__load(i,ok):go1()});return LOADED[i]}
+// the sound must be running before a line starts. If the phone has stopped it, ask for one press. If one press does not help, go on with the words
+async function alive(r){if(!AC||MUTE||AC.state==='running')return;for(let i=0;i<14&&AC.state!=='running';i++){try{const p=AC.resume();p&&p.catch&&p.catch(()=>{})}catch(e){}await tick(60);ck(r);while(paused){await tick(80);ck(r)}}
+ if(AC.state==='running')return;await askSound(r);for(let i=0;i<20&&AC&&AC.state!=='running';i++){await tick(60);ck(r)}
+ if(!AC||AC.state!=='running'){try{AC&&AC.close()}catch(e){}AC=null;MUTE=true}}
+function askSound(r){return new Promise((ok,no)=>{const u=$('un');u.textContent='Press to hear';u.className='on';const iv=setInterval(()=>{if(r!==run){clearInterval(iv);u.className='';no(STOP)}},100);u.onclick=()=>{clearInterval(iv);u.className='';openSound();setTimeout(ok,120)}})}
+// files: a voice that does not come is asked for again, four times in all
+function need(k){if(VO[k])return Promise.resolve();if(!FILE[k])FILE[k]=new Promise((ok,no)=>{let n=0;const go1=()=>{const e=document.createElement('script');let end=false;const bad=()=>{if(end)return;end=true;clearTimeout(t);e.remove();if(VO[k])return ok();++n<4?setTimeout(go1,500*n):(FILE[k]=null,no(Error('voice '+k)))},t=setTimeout(bad,15000);e.onload=()=>{if(end)return;VO[k]?(end=true,clearTimeout(t),ok()):bad()};e.onerror=bad;e.src='v/'+k+'.js'+(n?'?r='+n:'');document.head.appendChild(e)};go1()});return FILE[k]}
+const PICS={};function getPic(n){return PICS[n]||(PICS[n]=new Promise(ok=>{const m=new Image();m.onload=m.onerror=()=>ok();m.src='img/'+n}))}
+// a part starts when its pictures and first three voices are here, or after 12 seconds with what has come. The rest comes while the story plays
+const WANT={};function want(i){if(!SC[i])return Promise.resolve();if(WANT[i])return WANT[i].p;const w=WANT[i]={n:0,all:0},V=ORD[i].slice(0,3).map(k=>()=>need(k)),P=PIC[i].map(n=>()=>getPic(n)),Q=[];while(V.length||P.length){V.length&&Q.push(V.shift());P.length&&Q.push(P.shift());P.length&&Q.push(P.shift())}w.all=Q.length;
+ const rest=[...(i?[]:FXK.map(k=>()=>need(k))),...ORD[i].slice(3).map(k=>()=>need(k))];
+ w.p=new Promise(ok=>{let on=0;const step=()=>{while(on<4&&Q.length){on++;Q.shift()().catch(()=>{}).then(()=>{on--;w.n++;w.n>=w.all?ok():step()})}};step()});w.rest=w.p.then(()=>new Promise(ok=>{let on=0;const step=()=>{if(!rest.length&&!on)return ok();while(on<3&&rest.length){on++;rest.shift()().catch(()=>{}).then(()=>{on--;step()})}};step()}));return w.p}
+async function load(i){const r=run,w=(want(i),WANT[i]);let t=0;for(let s=Date.now();w.n<w.all&&(t=Date.now()-s)<12000;){if(t>350){$('ld0').className='on';$('ld0').firstChild.textContent='Loading '+Math.round(w.n/w.all*100)+'%'}await new Promise(k=>setTimeout(k,80));if(r!==run)return}$('ld0').className=''}
 // a long line shows in two or three short captions, in step with the voice; the last one holds the instruction and stays
-function parts(t){if(t.length<=84)return[t];const s=t.split(/(?<=[.?!]) /),o=[];for(let i=s.length-1;i>=0;i--){if(o.length&&(s[i]+' '+o[0]).length<=80)o[0]=s[i]+' '+o[0];else o.unshift(s[i])}return o}
+function parts(t){if(t.length<=84)return[t];const s=t.replace(/([.?!]) /g,'$1\n').split('\n'),o=[];for(let i=s.length-1;i>=0;i--){if(o.length&&(s[i]+' '+o[0]).length<=80)o[0]=s[i]+' '+o[0];else o.unshift(s[i])}return o}
 function cap(k,todo,pt){const w=LN[k][0],P=parts(LN[k][1]),t=P[pt==null?P.length-1:pt],[n,f]=WHO[w];$('cap').className='on'+(todo?' do':'');$('cap').innerHTML='<div class="'+(f?'':'n')+(t.length>84?' sm':'')+'">'+(f?img(f+'.webp','',n):'')+(n?'<b>'+n+':</b>':'')+t+'</div>'}
 function nocap(){$('cap').className=''}
 // one voice at a time: the next line starts only when this one has ended
-async function say(k,todo){const r=run;if(now){off(now);now=null}let b=null;if(AC)try{b=await buf(k)}catch(e){b=null}ck(r);while(paused){await tick(60);ck(r)}await alive(r);ck(r);cap(k,todo,0);const P=parts(LN[k][1]),TT=LN[k][1].length;let pt=0,ends=P.map((x,i)=>P.slice(0,i+1).join(' ').length/TT);(window.__say||(()=>{}))(k);
+async function say(k,todo){const r=run;if(now){off(now);now=null}let b=null;
+ if(!MUTE&&!VO[k]){const l=setTimeout(()=>{if(r===run){$('ld0').className='on';$('ld0').firstChild.textContent='Loading'}},700);try{await within(need(k),LOST>1?1500:9000);LOST=0}catch(e){LOST++}clearTimeout(l);if(r===run)$('ld0').className='';ck(r)}
+ if(AC&&!MUTE&&VO[k])try{b=await within(buf(k),5000)}catch(e){b=null;delete BUF[k]}ck(r);while(paused){await tick(60);ck(r)}await alive(r);ck(r);if(MUTE)b=null;cap(k,todo,0);const P=parts(LN[k][1]),TT=LN[k][1].length;let pt=0,ends=P.map((x,i)=>P.slice(0,i+1).join(' ').length/TT);(window.__say||(()=>{}))(k);
  let end=false;const len=(b?b.duration:LN[k][2])*1000;
  if(b){const s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.onended=()=>{end=true};s.start();now=s}
- else{HA=HA||new Audio();const a=HA;now=a;a.onended=()=>{end=true};for(let ok=0;!ok;){a.src='data:audio/mpeg;base64,'+VO[k];try{await a.play();ok=1}catch(e){ck(r);await askSound(r)}ck(r)}}
- let t=0;while(!end&&t<len+400){if(pt<P.length-1&&t>len*ends[pt]){cap(k,todo,++pt)}const s=Date.now();await tick(40);ck(r);if(!paused&&AC&&b&&AC.state!=='running'){await alive(r);continue}if(!paused)t+=Math.max(40,Math.min(250,(Date.now()-s)*FAST))}
+ else if(!MUTE&&!AC&&VO[k]){HA=HA||new Audio();const a=HA;for(let n=0;n<2&&now!==a;n++){a.onended=()=>{end=true};a.src='data:audio/mpeg;base64,'+VO[k];try{await within(a.play(),3000);now=a}catch(e){ck(r);if(n)MUTE=true;else await askSound(r)}ck(r)}if(now!==a)end=false}
+ let t=0;while(!end&&t<len+400){if(pt<P.length-1&&t>len*ends[pt]){cap(k,todo,++pt)}const s=Date.now();await tick(40);ck(r);if(!paused&&AC&&b&&!MUTE&&AC.state!=='running'){await alive(r);continue}if(!paused)t+=Math.max(40,Math.min(250,(Date.now()-s)*FAST))}
  now=null;ck(r);pt<P.length-1&&cap(k,todo);await wait(230)}
 function mv(e,tr,ms,ease){e.style.transition=ms?'transform '+ms+'ms '+(ease||'cubic-bezier(.4,.1,.3,1)'):'none';if(!ms||ms)void e.offsetWidth;e.style.transform=tr}
 function hand(e,dx,dy){const h=$('hand');if(!e){h.className='';return}const b=place(e);h.style.transform='translate('+(b[0]+(dx==null?b[2]*.62:dx))+'px,'+(b[1]+(dy==null?b[3]*.6:dy))+'px)';h.className='on'}
-function place(e){if(e.dataset&&e.dataset.at){return e.dataset.at.split(',').map(Number)}const s=$('st').getBoundingClientRect(),b=e.getBoundingClientRect(),k=(s.width/1600)||1;return[(b.left-s.left)/k,(b.top-s.top)/k,b.width/k,b.height/k]}
+function place(e){if(e.dataset&&e.dataset.at){return e.dataset.at.split(',').map(Number)}const s=$('st').getBoundingClientRect(),b=e.getBoundingClientRect(),k=VW.k;return VW.turn?[(b.top-s.top)/k,(s.right-b.right)/k,b.height/k,b.width/k]:[(b.left-s.left)/k,(b.top-s.top)/k,b.width/k,b.height/k]}
+// where the finger is, in module units, also when the module lies on its side on an upright phone
+const VW={k:1,turn:false},at=e=>VW.turn?[e.clientY/VW.k,-e.clientX/VW.k]:[e.clientX/VW.k,e.clientY/VW.k];
 function press(list){const r=run;return new Promise((ok,no)=>{const iv=setInterval(()=>{if(r!==run){clearInterval(iv);no(STOP)}},100);list.forEach(b=>{b.disabled=false;b.onclick=()=>{if(r!==run||paused)return;clearInterval(iv);list.forEach(x=>{x.disabled=true;x.onclick=null;x.classList.remove('hot')});hand();fx('pop',.5);ok(b)}});list.length===1&&list[0].classList.add('hot');hand(list[0],+list[0].dataset.hx||null,+list[0].dataset.hy||null);try{list[0].focus({preventScroll:true})}catch(e){}})}
 const shot=(h,c)=>el('<div class="sh '+(c||'')+'">'+h+'</div>');
 async function cut(a,b){b.classList.add('on');if(a)setTimeout(()=>a.classList.remove('on'),250/FAST)}
@@ -170,7 +183,7 @@ async function s5(){
  nocap();await say('b9');const sn=el('<div class="card pop" style="left:700px;top:60px;width:200px;height:170px;font-size:92px;line-height:160px;color:#1577c9">?<span style="position:absolute;left:18px;top:10px;font-size:34px;line-height:44px">°C</span></div>',a);setTimeout(()=>sn.classList.add('in'),2600/FAST);await say('n18');nocap();await cold(a)}
 // press or drag a crate; dragging it onto the van counts the same as pressing it
 function pick(list,help){const r=run;return new Promise((ok,no)=>{const iv=setInterval(()=>{if(r!==run){clearInterval(iv);no(STOP)}},100);const end=b=>{clearInterval(iv);list.forEach(x=>{const h=x.querySelector('.hh');h&&h.remove();x.disabled=true;x.onclick=x.onpointerdown=x.onpointermove=x.onpointerup=x.onpointercancel=null;x.classList.remove('hot','drag')});hand();fx('pop',.4);ok(b)};
- list.forEach(b=>{b.disabled=false;b.classList.remove('hot');let s=null,m=0;b.onpointerdown=e=>{if(paused)return;s=[e.clientX,e.clientY];m=0;b.classList.add('drag');try{b.setPointerCapture(e.pointerId)}catch(x){}};b.onpointermove=e=>{if(!s)return;const k=($('st').getBoundingClientRect().width/1600)||1,dx=(e.clientX-s[0])/k,dy=(e.clientY-s[1])/k;if(Math.abs(dx)+Math.abs(dy)>12){m=1;hand();b.style.transform='translate('+dx+'px,'+dy+'px)';b.dataset.dy=dy}};
+ list.forEach(b=>{b.disabled=false;b.classList.remove('hot');let s=null,m=0;b.onpointerdown=e=>{if(paused)return;s=at(e);m=0;b.classList.add('drag');try{b.setPointerCapture(e.pointerId)}catch(x){}};b.onpointermove=e=>{if(!s)return;const p=at(e),dx=p[0]-s[0],dy=p[1]-s[1];if(Math.abs(dx)+Math.abs(dy)>12){m=1;hand();b.style.transform='translate('+dx+'px,'+dy+'px)';b.dataset.dy=dy}};
   b.onpointerup=()=>{if(!s)return;s=null;b.classList.remove('drag');if(m){if(+b.dataset.dy<-110)end(b);else{b.style.transform='none';hand(help||list[0])}}};b.onpointercancel=()=>{s=null;m=0;b.classList.remove('drag');b.style.transform='none'};b.onclick=()=>{if(paused||r!==run)return;if(m){m=0;return}end(b)}});
  if(help){help.classList.add('hot');hand(help)}if(!help)list.forEach(b=>{const h=document.createElement('span');h.className='hh';h.innerHTML=$('hand').innerHTML;b.appendChild(h)})})}
 
@@ -262,7 +275,7 @@ async function s8(){
  const seek=async(good,prompt)=>{const r=run;for(;;){const p=await new Promise((ok,no)=>{const B=[$('aL'),$('aR'),...HS.map((h,i)=>$('hs'+i))];const end=b=>{clearInterval(iv);B.forEach(x=>{x.disabled=true;x.onclick=null;x.classList.remove('hot')});[$('pn'),...B].forEach(q=>{q.onpointerdown=q.onpointermove=q.onpointerup=q.onpointercancel=null});hand();ok(b)};const iv=setInterval(()=>{if(r!==run){clearInterval(iv);no(STOP)}},100);
    const upd=()=>{B.forEach((x,i)=>{x.disabled=i>1&&!x.dataset.v});const g=good.map(i=>$('hs'+i)).find(x=>x.dataset.v);B.forEach(x=>x.classList.toggle('hot',x===g));if(g){hand(g)}else{let d=HS[good[0]][0]-yaw;d=((d+540)%360)-180;hand(d<0?$('aL'):$('aR'))}};upd();
    let s=null,mv=0;B.forEach(x=>x.onclick=()=>{if(paused||r!==run||mv)return;fx('pop',.3);end(x)});
-   [$('pn'),...B.slice(2)].forEach(q=>{q.onpointerdown=e=>{if(paused)return;s=[e.clientX,yaw];mv=0;try{q.setPointerCapture(e.pointerId)}catch(z){}};q.onpointermove=e=>{if(!s||(!mv&&Math.abs(e.clientX-s[0])<8))return;mv=1;const k=($('st').getBoundingClientRect().width/1600)||1;yaw=(s[1]-(e.clientX-s[0])/k/DEG+720)%360;vis();hand()};q.onpointerup=q.onpointercancel=()=>{if(s){s=null;if(mv)setTimeout(()=>{mv=0},60);upd()}}})});
+   [$('pn'),...B.slice(2)].forEach(q=>{q.onpointerdown=e=>{if(paused)return;s=[at(e)[0],yaw];mv=0;try{q.setPointerCapture(e.pointerId)}catch(z){}};q.onpointermove=e=>{if(!s||(!mv&&Math.abs(at(e)[0]-s[0])<14))return;mv=1;yaw=(s[1]-(at(e)[0]-s[0])/DEG+720)%360;vis();hand()};q.onpointerup=q.onpointercancel=()=>{if(s){s=null;if(mv)setTimeout(()=>{mv=0},60);upd()}}})});
   if(p.id==='aL'){await turn(-60);continue}if(p.id==='aR'){await turn(60);continue}
   const i=+p.id[2];if(good.includes(i)){nocap();return p}fx('no',.4);await say('j7');cap(prompt,1)}};
  $('bx').innerHTML=img('p_milk.webp','height:84px;vertical-align:middle;margin-right:18px')+'Fresh milk';await cut(a,b);await say('j3',1);let h=await seek([0],'j3');h.classList.add('got');fx('ok',.35);await say('j4');h.classList.remove('got');
@@ -346,16 +359,20 @@ function save(){const v=Object.keys(done).join(',');try{if(API){API.LMSSetValue(
 addEventListener('pagehide',()=>{if(API)try{API.LMSFinish('')}catch(e){}});
 function dots(){$('dots').innerHTML=SC.map((_,i)=>'<i style="left:'+i*29+'px" class="'+(i===cur?'on':done[i]?'dn':'')+'"></i>').join('');$('dots').setAttribute('aria-label','Part '+(cur+1)+' of '+SC.length)}
 function next(on){const b=$('nx');b.disabled=!on;b.className=on?'go':'lock';b.innerHTML=on?(cur===SC.length-1?'Start again':'Next &#9654;'):'<svg width="26" height="30" viewBox="0 0 26 30" style="vertical-align:-4px;margin-right:10px"><rect x="2" y="13" width="22" height="16" rx="4" fill="#6b655e"/><path d="M7 13V9a6 6 0 0112 0v4" fill="none" stroke="#6b655e" stroke-width="4"/></svg>Next'}
-async function go(i){run++;hush();hand();nocap();$('un').className='';if(paused)pz(false);cur=i;const old=scr;scr=document.createElement('div');scr.className='scr';$('film').appendChild(scr);void scr.offsetWidth;scr.className='scr on';if(old){old.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));setTimeout(()=>old.remove(),700/FAST)}dots();next(false);$('bk').disabled=i===0;$('bk').className=i?'':'off';const r=run;Object.keys(BUF).forEach(k=>{if(k.slice(0,3)!=='fx_')delete BUF[k]});
- try{const ld=setTimeout(()=>{if(r===run)$('ld0').className='on'},400);try{for(;;){try{await load(i);break}catch(e){ck(r);await askSound(r)}}}finally{clearTimeout(ld);$('ld0').className=''}ck(r);
-  i+1<SC.length&&load(i+1).catch(()=>{});PRE[i+1]&&PRE[i+1].forEach(n=>{const m=new Image();m.src='img/'+n});
+async function go(i){run++;hush();hand();nocap();$('un').className='';$('ld0').className='';if(paused)pz(false);cur=i;const old=scr;scr=document.createElement('div');scr.className='scr';$('film').appendChild(scr);void scr.offsetWidth;scr.className='scr on';if(old){old.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));setTimeout(()=>old.remove(),700/FAST)}dots();next(false);$('bk').disabled=i===0;$('bk').className=i?'':'off';const r=run;Object.keys(BUF).forEach(k=>{if(k.slice(0,3)!=='fx_')delete BUF[k]});
+ try{await load(i);ck(r);WANT[i].rest.then(()=>want(i+1)).catch(()=>{});
   await SC[i]();ck(r);done[i]=1;save();next(true);dots();hand($('nx'),110,30);(window.__done||(()=>{}))(i)}catch(e){if(e!==STOP){console.error(e);window.__err&&window.__err(e);if(r===run)next(true)}}}
-const PRE={1:['dusk.jpg','bilal_dusk2.webp','load.jpg','bilal_dawn2.webp','cab2.webp'],2:['office.jpg','bilal_eve.webp'],3:['map.webp','vans.webp','yusuf.webp','shop.jpg'],4:['door_84.jpg','door_144.jpg','door_204.jpg','p_milk.webp','cr_powder.webp','cr_milk.webp','cr_yog.webp','cr_laban.webp'],5:['fr_bg.jpg','fr_old.webp','fr_back.webp','fr_front.webp','fr_c_back.jpg','fr_c_front.jpg','n_50.webp'],6:['hbg.jpg','huda.webp','i_signed.webp','i_limit.webp'],7:['pano.jpg','spin.webp','s_plan.jpg','s_planfull.jpg'],8:['aislefull.jpg','hbgfull.jpg'],9:['i_bag.webp','cab2.webp','office_day.jpg','road_day.jpg'],10:['c_nasser.webp','q_paper.jpg','q_dry.jpg'],11:['i_fridge.webp','i_van.webp']};
-function pz(v){paused=v;$('ps').textContent=v?'Play':'Pause';$('st').classList.toggle('paused',v);if(AC){try{v?AC.suspend():AC.resume()}catch(e){}}else if(now&&now.play){v?now.pause():(()=>{const p=now.play();p&&p.catch&&p.catch(()=>{})})()}}
+function pz(v){paused=v;$('ps').textContent=v?'Play':'Pause';$('st').classList.toggle('paused',v);$('cn').className=v&&$('plan').className!=='on'?'on':'';if(AC){try{v?AC.suspend():AC.resume()}catch(e){}}else if(now&&now.play){v?now.pause():(()=>{const p=now.play();p&&p.catch&&p.catch(()=>{})})()}}
 $('nx').onclick=()=>{if($('nx').disabled)return;go(cur<SC.length-1?cur+1:0)};
-$('bk').onclick=()=>cur&&go(cur-1);$('rp').onclick=()=>go(cur);$('ps').onclick=()=>pz(!paused);$('pl').onclick=()=>plan(true);
-let was=false;function plan(v){if(v){was=paused;if(!paused)pz(true)}else if(!was)pz(false);$('plan').className=v?'on':'';if(v){draw();try{$('plx').focus()}catch(e){}}}
+$('bk').onclick=()=>cur&&go(cur-1);$('rp').onclick=()=>go(cur);$('ps').onclick=()=>{paused&&openSound();pz(!paused)};$('cn').onclick=()=>{openSound();pz(false)};$('pl').onclick=()=>plan(true);
+let was=false;function plan(v){if(v){was=paused;if(!paused)pz(true);$('cn').className=''}else if(!was)pz(false);$('plan').className=v?'on':'';if(!v&&was)$('cn').className='on';if(v){draw();try{$('plx').focus()}catch(e){}}}
 function draw(){let top=0;while(done[top])top++;$('plan').innerHTML='<h2>One day with Bilal</h2><button id="plx">Close</button>'+CH.map((r,i)=>{const o=done[i]||i<=Math.max(top,cur);return'<button class="mn'+(i===cur?' nw':'')+(o?'':' lk')+'" id="mn'+i+'" '+(o?'':'disabled ')+'style="left:'+(60+(i%2)*750)+'px;top:'+(120+(i/2|0)*118)+'px"><b>'+r[0]+'</b><span>'+r[1]+'</span><em>'+r[2]+'</em></button>'}).join('')+'<div style="position:absolute;left:60px;top:848px;font-size:18px;line-height:26px">Voices: Kyutai Pocket TTS and CSTR VCTK Corpus, CC BY 4.0. All people, shops and products in this story are examples.</div>';$('plx').onclick=()=>plan(false);CH.forEach((_,i)=>{const b=$('mn'+i);b.onclick=()=>{if(b.disabled)return;was=false;$('plan').className='';pz(false);go(i)}})}
-function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);$('st').style.transform='translate('+(innerWidth-1600*k)/2+'px,'+(innerHeight-900*k)/2+'px) scale('+k+')'}addEventListener('resize',fit);fit();dots();
+// the module fills the window. On an upright phone it lies on its side, so it is big when the phone is turned, even when the phone's own turning is switched off
+const touch=()=>window.__touch||matchMedia('(pointer:coarse)').matches;
+function fit(){const w=innerWidth,h=innerHeight,t=VW.turn=h>w*1.05&&touch(),k=VW.k=t?Math.min(h/1600,w/900):Math.min(w/1600,h/900);$('st').style.transform=t?'translate('+(w+900*k)/2+'px,'+(h-1600*k)/2+'px) rotate(90deg) scale('+k+')':'translate('+(w-1600*k)/2+'px,'+(h-900*k)/2+'px) scale('+k+')';document.body.classList.toggle('up',t);if(!t&&$('tn').className)turned()}
+addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));fit();dots();want(0);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!paused&&$('ov').className==='gone')pz(true)});
-$('go').onclick=()=>{openSound();$('ov').className='gone';go(0)};
+let turned=()=>{};
+// one press starts everything. On an upright phone a card first asks the person to turn it
+function begin(){if(began)return;began=1;openSound();const s=()=>{$('ov').className='gone';$('uv').className='gone';go(0)};if(!VW.turn)return s();$('uv').className='gone';$('tn').className='on';turned=()=>{clearTimeout(t);turned=()=>{};$('tn').className='';s()};const t=setTimeout(()=>turned(),4200);$('tn').onclick=()=>turned()}
+let began=0;['go','ug'].forEach(i=>{const b=$(i);b.textContent='Press to start';b.className='rd';b.onclick=begin});window.__up=1;if(window.__early)begin();
