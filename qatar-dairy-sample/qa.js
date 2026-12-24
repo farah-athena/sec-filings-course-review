@@ -1,3 +1,4 @@
+(()=>{
 // temporary test helper: plays the module with real button presses and writes down what it sees
 const Q=new URLSearchParams(location.search),QW=+Q.get('w')||0,QS=+Q.get('s')||0,QE=+Q.get('e')||12;
 const L=document.createElement('pre');L.id='qalog';L.style.cssText='position:fixed;left:0;top:0;z-index:99999;font:9px monospace;opacity:.02;pointer-events:none;white-space:pre-wrap;width:300px;height:60px;overflow:hidden';document.body.appendChild(L);
@@ -29,3 +30,4 @@ $q('go').addEventListener('click',()=>setTimeout(async()=>{t0=Date.now();if(QS){
    if(c.onclick)c.click();else{const o={pointerId:1,clientX:x,clientY:y,preventDefault(){}};c.onpointerdown&&c.onpointerdown(o);c.onpointerup&&c.onpointerup(o)}await sl_(60);continue}
   if(dn.length&&$q('nx').className==='go'&&dn[dn.length-1]!==last){last=dn[dn.length-1];rep('PART '+(last+1)+' done '+Math.round((Date.now()-ts)/1000)+'s presses '+pr);ts=Date.now();pr=0;await sl_(2500);if(last+1>=QE||last===11){rep('FINISHED '+Math.round((Date.now()-t0)/1000)+'s voices '+nv);break}$q('nx').click();cs=last+1;idle=Date.now()}
   if(voices||paused)idle=Date.now();if(Date.now()-idle>45000){rep('STUCK '+ck_+' part '+(cs+1));break}}},50));
+})();
