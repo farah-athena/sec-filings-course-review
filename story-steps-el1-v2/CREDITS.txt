@@ -1,0 +1,1 @@
+Voices: synthesized with Kyutai Pocket TTS (model weights CC BY 4.0, https://huggingface.co/kyutai/pocket-tts), using reference voices made with Supertone Supertonic 3 (OpenRAIL-M). 3D: three.js (MIT).
