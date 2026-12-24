@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>E-learning samples, JF Knowledge Centre</title><link rel="icon" href="p/logo.png">
+<style>
+@font-face{font-family:Pop;src:url(f/Poppins-Regular.ttf);font-weight:400;font-display:swap}@font-face{font-family:Pop;src:url(f/Poppins-SemiBold.ttf);font-weight:600;font-display:swap}@font-face{font-family:Pop;src:url(f/Poppins-Bold.ttf);font-weight:700;font-display:swap}
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;font-family:Pop,Arial,sans-serif;color:#14213D;background:linear-gradient(160deg,#EEF3FF,#FFF 45%,#FFF1E7);min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}button:focus-visible,video:focus-visible{outline:4px solid #2F6FED;outline-offset:3px}
+header{max-width:1280px;margin:auto;padding:22px 24px;display:flex;align-items:center;gap:14px}header img{height:42px}header b{font-weight:600;font-size:18px}
+.lang{margin-left:auto;display:flex;background:#fff;border-radius:99px;padding:5px;box-shadow:0 2px 12px #14213d1a}.lang button{padding:9px 20px;border-radius:99px;font-weight:600;font-size:16px}.lang [aria-pressed=true]{background:#14213D;color:#fff}
+main{max-width:1280px;margin:auto;padding:8px 24px 40px}h1{font-size:clamp(28px,4vw,46px);line-height:1.15;margin:12px 0 26px;font-weight:700}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.c{text-align:left;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 8px 30px #14213d1f;transition:transform .25s,box-shadow .25s;padding:0;display:flex;flex-direction:column}
+.c:hover{transform:translateY(-6px);box-shadow:0 16px 40px #14213d33}.im{position:relative;display:block;aspect-ratio:16/9;background:#dde}.im img{width:100%;height:100%;object-fit:cover;display:block}
+.pl{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px;border-radius:50%;background:#FF6A00;box-shadow:0 0 0 8px #ffffffcc;transition:transform .25s}.c:hover .pl{transform:scale(1.1)}.pl:after{content:"";position:absolute;left:29px;top:22px;border:solid transparent;border-width:16px 0 16px 26px;border-left-color:#fff}
+.tx{padding:20px 22px 24px;display:block}.lv{display:inline-block;background:#FFE9DB;color:#B34700;font-weight:600;border-radius:99px;padding:4px 14px;font-size:15px}.tx strong{display:block;font-size:23px;line-height:1.25;margin:12px 0 6px;font-weight:700}.tx span.d{display:block;font-size:17px;line-height:1.45;color:#46536E}
+footer{max-width:1280px;margin:auto;padding:0 24px 30px;color:#5A667E;font-size:14px}
+#w{display:none}body.on #w{display:block}body.on #h,body.on footer{display:none}
+#w{max-width:1280px;margin:auto;padding:0 24px 20px}video{width:100%;max-width:calc((100vh - 190px)*16/9);aspect-ratio:16/9;display:block;margin:auto;border-radius:16px;background:#14213D;box-shadow:0 10px 40px #14213d40}
+.r{display:flex;align-items:center;gap:14px;margin:16px auto 0;max-width:calc((100vh - 190px)*16/9)}.r h2{margin:0;font-size:clamp(17px,2vw,24px);flex:1;font-weight:700;text-align:center}.b{border-radius:99px;padding:12px 24px;font-weight:600;background:#fff;box-shadow:inset 0 0 0 2px #C9D2E3}.b.n{background:#FF6A00;color:#14213D;box-shadow:none}.b[hidden]{display:none}
+#er{display:none;text-align:center;font-weight:600;margin:14px}
+@media(max-width:860px){.g{grid-template-columns:1fr}header b{display:none}.r{flex-wrap:wrap}.r h2{order:-1;flex-basis:100%}.r .n{margin-left:auto}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><img src="p/logo.png" alt=""><b>JF Knowledge Centre</b><div class="lang" role="group" aria-label="Language, Språk"><button data-l="sv" lang="sv">Svenska</button><button data-l="en" lang="en">English</button></div></header>
+<main id="h"><h1 id="t"></h1><div class="g" id="g"></div></main>
+<section id="w"><video id="v" controls playsinline preload="metadata"></video><p id="er" role="alert"></p><div class="r"><button class="b" id="bk"></button><h2 id="vt"></h2><button class="b n" id="nx"></button></div></section>
+<footer id="ft"></footer>
+<script>
+const X={en:{t:'Pick a sample and press play',lv:'Level',bk:'All samples',nx:'Next level',er:'The film did not load. Please check your connection and try again.',ft:'Showcase samples by JF Knowledge Centre, not client projects. Computer-generated voices.',s:[['Healthy screen work','A whiteboard story: check a desk in two minutes. 5 min'],['Feedback that helps','Custom interactions: say it clearly, without judging. 4 min 36 s'],['The caring conversation','Scenarios with animated characters: ask a colleague who is not well. 4 min 50 s']]},
+sv:{t:'Välj ett exempel och tryck på play',lv:'Nivå',bk:'Alla exempel',nx:'Nästa nivå',er:'Filmen laddades inte. Kontrollera anslutningen och försök igen.',ft:'Visningsexempel från JF Knowledge Centre, inte kunduppdrag. Datorgenererade röster.',s:[['Må bra vid skärmen','En whiteboardberättelse: kolla skrivbordet på två minuter. 5 min'],['Feedback som hjälper','Egna interaktioner: säg det tydligt, utan att döma. 4 min 36 s'],['Omtankesamtalet','Scenarier med animerade figurer: fråga en kollega som inte mår bra. 4 min 50 s']]}};
+const $=i=>document.getElementById(i),v=$('v');let l='en',n=0;
+function go(){const q=new URLSearchParams(location.hash.slice(1));l=q.get('lang')==='sv'?'sv':'en';n=+q.get('level')||0;if(n<0||n>3)n=0;draw()}
+function set(a,b){const h='#lang='+a+(b?'&level='+b:'');if(location.hash===h)draw();else location.hash=h}
+function draw(){const x=X[l];document.documentElement.lang=l;$('t').textContent=x.t;$('ft').textContent=x.ft;$('bk').textContent=x.bk;$('nx').textContent=x.nx;$('er').textContent=x.er;$('er').style.display='none';
+document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+$('g').replaceChildren(...x.s.map((s,i)=>{const b=document.createElement('button');b.className='c';b.innerHTML='<span class="im"><img alt=""><span class="pl"></span></span><span class="tx"><span class="lv"></span><strong></strong><span class="d"></span></span>';b.querySelector('img').src=`p/${i+1}-${l}.jpg`;b.querySelector('.lv').textContent=x.lv+' '+(i+1);b.querySelector('strong').textContent=s[0];b.querySelector('.d').textContent=s[1];b.onclick=()=>set(l,i+1);return b}));
+document.body.classList.toggle('on',!!n);v.pause();
+if(n){$('vt').textContent=`${x.lv} ${n}: ${x.s[n-1][0]}`;$('nx').hidden=n>2;v.replaceChildren();const k=document.createElement('track');k.kind='subtitles';k.srclang=l;k.label=l==='sv'?'Svenska':'English';k.src=`v/${n}-${l}.vtt`;v.poster=`p/${n}-${l}.jpg`;v.src=`v/level-${n}-${l}.mp4`;v.append(k);v.load();v.play().catch(()=>{});scrollTo(0,0)}else{v.removeAttribute('src');v.load()}}
+v.onerror=()=>{if(v.getAttribute('src'))$('er').style.display='block'};
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>set(b.dataset.l,n));$('bk').onclick=()=>set(l,0);$('nx').onclick=()=>set(l,n+1);onhashchange=go;go();
+</script></body></html>

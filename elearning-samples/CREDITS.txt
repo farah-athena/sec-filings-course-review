@@ -1,0 +1,8 @@
+E-learning samples by JF Knowledge Centre
+
+These are showcase samples, not client projects. All people, workplaces and events are made up.
+Voices are computer-generated: English with Kyutai Pocket TTS (https://huggingface.co/kyutai/pocket-tts, CC BY 4.0), Swedish with Supertonic by Supertone.
+3D characters: based on Microsoft Rocketbox avatars, Copyright (c) Microsoft Corporation, MIT License (https://github.com/microsoft/Microsoft-Rocketbox).
+Portraits in Level 2: AI-made pictures, CC0 (https://github.com/faker-js/assets-person-portrait).
+Drawn people in Level 1: based on react-peeps, MIT License (https://github.com/CeamKrier/react-peeps).
+Icons: Tabler Icons, MIT License. Typefaces: Poppins and Patrick Hand, SIL Open Font License 1.1.
