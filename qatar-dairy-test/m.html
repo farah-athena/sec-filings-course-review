@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset="utf-8"><title>test</title><style>body{margin:0;font:12px monospace}iframe{width:1280px;height:720px;border:0;display:block}#o{white-space:pre-wrap;height:120px;overflow:auto}</style><div id="o">wait</div><script>
+(async()=>{const q=new URLSearchParams(location.search),o=document.getElementById('o'),out=[],sl=m=>new Promise(r=>setTimeout(r,m));
+await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;while(!navigator.serviceWorker.controller)await sl(50);
+const ask=d=>new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=e=>r(e.data);navigator.serviceWorker.controller.postMessage(d,[c.port2])});
+await ask({set:1,bw:+q.get('bw')||1e9,lat:+q.get('lat')||0,miss:q.get('miss'),hang:q.get('hang')});
+const f=document.createElement('iframe');f.allow='autoplay';const T=Date.now(),D={};f.src=(q.get('old')?'old/':'')+'index.html';document.body.appendChild(f);let max='';
+const mark=(k,x)=>{if(D[k])return;D[k]=1;const t=Date.now();ask({}).then(r=>{const g=r.log.filter(l=>l[2]<=t);out.push(((t-T)/1000).toFixed(1)+' s, '+g.length+' files, '+(g.reduce((a,l)=>a+l[1],0)/1e6).toFixed(2)+' MB: '+k+(x?' '+x:''));o.textContent=out.join('\n')})};
+let pr=0,pill=0,blank=0,lastk='';const stop=+q.get('stop')||60;
+for(;Date.now()-T<stop*1000;){await sl(40);let w=f.contentWindow,d=f.contentDocument;if(!d||!w)continue;const i=d.querySelector('#ov img'),g=d.getElementById('go');
+ if(i&&i.complete&&i.naturalWidth)mark('opening picture is in');if(g&&/start/i.test(g.textContent)&&getComputedStyle(g).display!=='none')mark('start button reads Press to start');
+ if(w.__up){mark('start button works');if(!w.__say)w.__say=k=>{lastk=k;mark('voice '+k)};if(!pr&&(!q.get('hold')||Date.now()-T>q.get('hold')*1000)){pr=1;mark('pressed');g.click()}}
+ const l=d.getElementById('ld0'),ov=d.getElementById('ov');if(pr&&l&&l.className==='on'){pill+=40;const m=l.textContent;if(m!==max&&ov.className==='gone'){max=m;out.push('   shows "'+m+'"')}}
+ if(pr&&ov.className==='gone'&&!d.querySelector('.sh.on'))blank+=40;if(d.querySelector('.sh.on'))mark('story picture shows');
+ const b=[...d.querySelectorAll('.scr button')].find(b=>!b.disabled&&b.id==='ph');if(b)b.click()}
+const r=await ask({});out.push('END after '+stop+' s: '+r.log.length+' files, '+(r.log.reduce((a,l)=>a+l[1],0)/1e6).toFixed(2)+' MB; last voice '+lastk+'; waiting sign shown '+(pill/1000).toFixed(1)+' s; empty page '+(blank/1000).toFixed(1)+' s; order: '+r.log.slice(0,40).map(l=>l[0]).join(' '));o.textContent=out.join('\n')})()
+</script>
