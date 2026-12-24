@@ -1,0 +1,7 @@
+Information and Cyber Security Awareness, slides 1 to 30: credits
+
+Voice: Kyutai Pocket TTS, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Speech was edited for timing.
+3D people and movement: Microsoft Rocketbox avatars, MIT licence.
+Lighting images: Poly Haven, CC0.
+Map: Natural Earth, public domain, by way of the world-atlas package (ISC licence).
+Font: Public Sans, SIL Open Font License 1.1.
