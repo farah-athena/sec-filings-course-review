@@ -1,6 +1,0 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Phone size check</title><style>html,body{margin:0;background:#fff;overflow:hidden}iframe{border:0;display:block;transform-origin:0 0}</style></head><body><script>
-// temporary: shows the live dairy sample in a phone-size frame, with touch on
-const q=new URLSearchParams(location.search),f=document.createElement('iframe');f.allow='autoplay';f.title='Phone view';
-f.style.width=(q.get('w')||844)+'px';f.style.height=(q.get('h')||390)+'px';f.style.transform='scale('+(q.get('z')||1)+')';
-f.onload=()=>{f.contentWindow.__touch=1;f.contentWindow.dispatchEvent(new Event('resize'))};f.src='../qatar-dairy-sample/';document.body.appendChild(f);
-</script></body></html>
