@@ -53,7 +53,7 @@ async function walk(w,x,f,ms,an,flip,lag){lag&&await wait(lag);const x0=w.x,d0=1
 async function s1(){
  // men and women walk to the milk shelf; Huda stands and watches
  const a=shot('<div class="l" id="bgA">'+img('aisle.jpg','position:absolute;left:0;top:0;width:1600px;height:900px','A supermarket. The milk shelf is empty')+'<div id="wk" style="position:absolute;left:0;top:0;width:1600px;height:900px"></div></div><div id="hu" style="position:absolute;left:0;top:0;transform-origin:1300px 400px">'+person('huda','left:1010px;top:215px;width:620px','Huda stands and watches the shelf')+'</div>');
- const G=[WK('w0',1.66,900,930),WK('m0',1.78,360,1010),WK('m1',1.74,700,1190),WK('w1',1.62,480,1330)];
+ const G=[WK('w0',1.66,900,880),WK('m0',1.78,360,930),WK('m1',1.74,690,970),WK('w1',1.62,500,1010)];
  mv($('bgA'),'scale(1)',0);a.classList.add('on');quiet(walk(G[0],905,704,5200,0));quiet(walk(G[1],560,716,5600,0));quiet(walk(G[2],760,734,6300,0));quiet(walk(G[3],420,742,6600,0));await wait(900);await say('a1');await wait(900);
  const c=shot('<div class="l" id="bgC">'+img('close.jpg','position:absolute;left:0;top:0;width:1600px;height:900px','One milk bottle on an empty shelf')+'</div>');mv($('bgC'),'scale(1.28) translate(90px,20px)',0);await cut(0,c);mv($('bgC'),'scale(1.1) translate(-60px,-10px)',4200,'linear');await say('a2');
  $('bgA').style.transformOrigin='660px 520px';mv($('bgA'),'scale(1.32)',0);mv($('hu'),'translate(120px,60px) scale(1.12)',0);c.classList.remove('on');await wait(400);await say('a3');await say('a4');nocap();
