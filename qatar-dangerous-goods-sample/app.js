@@ -73,7 +73,7 @@ async function conf(p){el('<div class="cf">'+Array.from({length:26},(_,i)=>'<i s
 const w3=(n,s,a)=>img(n+'.webp','position:absolute;'+s,a);
 const CR=(id,st)=>'<div class="l" id="'+id+'" style="'+(st||'')+'">'+w3('crash','left:0;top:0;width:1600px;height:833px','A fuel truck on its roof on a desert road')+'</div>';
 const SOFT=n=>'<div class="l">'+w3(n,'left:0;top:0;width:1600px;height:833px','')+'</div>';
-const man=(id,n,x,y,w,o)=>'<div class="p man" id="'+id+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;'+((o||{}).s||'')+'"><img class="br" src="img/omar_'+n+'.webp" style="width:100%;display:block'+((o||{}).f?';transform:scaleX(-1)':'')+'" alt="Omar"></div>';
+const man=(id,n,x,y,w,o)=>'<div class="p man" id="'+id+'" style="left:'+x+'px;top:'+y+'px;width:'+w+'px;'+((o||{}).s||'')+'"><div style="'+((o||{}).f?'transform:scaleX(-1)':'')+'"><img class="br" src="img/omar_'+n+'.webp" style="width:100%;display:block" alt="Omar"></div></div>';
 const svg=(w,h,v,b,s)=>'<svg width="'+w+'" height="'+h+'" viewBox="'+v+'" style="'+(s||'')+'">'+b+'</svg>';
 const LN5='fill="none" stroke="#14141c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"';
 const IC={
@@ -122,7 +122,7 @@ async function s3(){
  await cut(null,b);await wait(500);$('pool').classList.add('gr');await say('c1');await wait(500);
  $('ar').innerHTML=AIR;fx('whoosh',.35);const r=el('<div class="arr pop" style="left:560px;top:60px">'+svg(420,96,'0 0 420 96','<path d="M10 34h290V8l110 40-110 40V62H10z" fill="#14141c"/><text x="150" y="58" font-size="30" font-weight="700" text-anchor="middle" fill="#fff" font-family="P">Wind</text>')+'</div>',b);void r.offsetWidth;r.classList.add('in');await say('c2');
  const ring=(id,x,y,k,n)=>el('<button class="op bare pop rgn" id="'+id+'" disabled aria-label="'+n+'" data-at="'+[x,y,k,k*.62]+'" style="left:'+x+'px;top:'+y+'px;width:'+k+'px;height:'+k*.62+'px"><i></i></button>',b);
- ring('p1',90,500,300,'Far away, on the left');ring('p2',660,430,250,'In the petrol');ring('p3',1240,500,300,'On the right, where the wind blows');
+ ring('p1',90,500,300,'Far away, on the left');ring('p2',950,425,250,'In the petrol');ring('p3',1240,500,300,'On the right, where the wind blows');
  await show(['p1','p2','p3']);await say('c3',1);const P={p2:'c5',p3:'c6'};let n=0;window.__good=$('p1');
  for(;;){const x=await choose(['p1','p2','p3'].map($),n>1?$('p1'):null);nocap();if(x.id==='p1'){x.classList.add('yes');fx('ok',.35);break}n++;fx('no',.4);x.classList.add('no','bad');await say(P[x.id]);x.classList.remove('no','bad');cap('c3',1)}
  ['p2','p3'].forEach(i=>$(i).classList.remove('in'));await walk($('om'),-300,90,1.9,2300);$('p1').classList.remove('in');await say('c4');
@@ -182,7 +182,7 @@ let was=false;function plan(v){if(v){was=paused;if(!paused)pz(true);$('cn').clas
 function draw(){let top=0;while(done[top])top++;$('plan').innerHTML='<h2>Omar and the fuel truck</h2><button id="plx">Close</button>'+CH.map((r,i)=>{const o=done[i]||i<=Math.max(top,cur);return'<button class="mn'+(i===cur?' nw':'')+(o?'':' lk')+'" id="mn'+i+'" '+(o?'':'disabled ')+'style="left:'+(60+(i%2)*750)+'px;top:'+(120+(i/2|0)*140)+'px"><b>'+r[0]+'</b><span>'+r[1]+'</span><em>'+r[2]+'</em></button>'}).join('')+'<div style="position:absolute;left:60px;top:848px;font-size:18px;line-height:26px">Voices: Kyutai Pocket TTS and CSTR VCTK Corpus, CC BY 4.0, changed for this story. Photos: Pexels. The people and the accident are examples.</div>';$('plx').onclick=()=>plan(false);CH.forEach((_,i)=>{const b=$('mn'+i);b.onclick=()=>{if(b.disabled)return;was=false;$('plan').className='';pz(false);go(i)}})}
 // the module fills the window. On an upright phone it lies on its side, so it is big when the phone is turned, even when the phone's own turning is switched off
 const touch=()=>window.__touch||matchMedia('(pointer:coarse)').matches;
-function fit(){const w=innerWidth,h=innerHeight,t=VW.turn=h>w*1.05&&touch(),k=VW.k=t?Math.min(h/1600,w/900):Math.min(w/1600,h/900);$('st').style.transform=t?'translate('+(w+900*k)/2+'px,'+(h-1600*k)/2+'px) rotate(90deg) scale('+k+')':'translate('+(w-1600*k)/2+'px,'+(h-900*k)/2+'px) scale('+k+')';document.body.classList.toggle('up',t);if(!t&&$('tn').className)turned()}
+function fit(){const w=innerWidth,h=innerHeight,t=VW.turn=h>w*1.05&&touch(),k=VW.k=t?Math.min(h/1600,w/900):(Math.abs(w/1600-h/900)<.003?Math.max:Math.min)(w/1600,h/900);$('st').style.transform=t?'translate('+(w+900*k)/2+'px,'+(h-1600*k)/2+'px) rotate(90deg) scale('+k+')':'translate('+(w-1600*k)/2+'px,'+(h-900*k)/2+'px) scale('+k+')';document.body.classList.toggle('up',t);if(!t&&$('tn').className)turned()}
 addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));fit();dots();if(document.readyState==='complete')pump();else addEventListener('load',pump);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!paused&&$('ov').className==='gone')pz(true)});
 let turned=()=>{};
