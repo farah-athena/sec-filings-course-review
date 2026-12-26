@@ -18,7 +18,7 @@ button:focus-visible{outline:3px solid var(--mango);outline-offset:3px}
 .gate{position:absolute;width:32px;height:32px;margin:-16px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;transition:opacity .4s,background .6s,color .6s;z-index:3;box-shadow:0 1px 5px #0c181340}
 .gate svg{width:18px;height:18px}.gate svg+svg{display:none}.gate.op{background:var(--green);color:#fff}.gate.op svg{display:none}.gate.op svg+svg{display:block}
 [data-a=row] .gate,[data-a=one] .gate{opacity:0}[data-a=gate] .gate{width:92px;height:92px;margin:-46px}[data-a=gate] .gate svg{width:42px;height:42px;stroke-width:1.5}
-.hit{position:absolute;border:0;background:none;padding:0;z-index:6}.hit:not([disabled]){cursor:pointer}.hit:not([disabled]):hover{box-shadow:inset 0 0 0 4px var(--mango)}
+.hit{position:absolute;border:0;background:none;padding:0;z-index:6}.hit[disabled]{pointer-events:none}.hit:not([disabled]){cursor:pointer}.hit:not([disabled]):hover{box-shadow:inset 0 0 0 4px var(--mango)}
 .tap{position:absolute;z-index:5;border:4px solid var(--mango);pointer-events:none;animation:ring 1.7s infinite}
 /* close views */
 #close{position:absolute;left:0;top:64px;width:600px;height:568px;overflow:hidden;opacity:0;transition:opacity .5s;pointer-events:none;background:#d5dcd6}#close.on{opacity:1}
