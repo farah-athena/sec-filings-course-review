@@ -182,3 +182,4 @@ button:focus-visible{outline:6px solid #14141c;outline-offset:4px}
 .nb{position:absolute;left:18px;top:14px;width:64px;height:64px;border-radius:50%;background:#1b7f4d;color:#fff;font-size:38px;line-height:64px;text-align:center;opacity:0;transform:scale(.3);transition:.3s}
 .got .nb{opacity:1;transform:none}
 #uv .uvp{object-position:92% 50%}#uv .uvl{mix-blend-mode:multiply}
+#film{isolation:isolate}
